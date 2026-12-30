@@ -1,0 +1,525 @@
+{
+  "measuredAt": "2026-12-30T04:32:37.402Z",
+  "node": "v22.23.1",
+  "quality": {
+    "cases": [
+      {
+        "id": "education-internship",
+        "category": "Education",
+        "detection": {
+          "truePositives": 4,
+          "matchedDetections": 4,
+          "detectionCount": 4,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I'm [Name], a 22-year-old student at PSIT Kanpur. I'm looking for an internship in Lucknow."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I'm a university student in my early twenties studying at a private engineering institution. I'm looking for internship opportunities in a nearby city."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I'm an adult student studying at a university. I'm looking for internship opportunities in a city."
+          }
+        }
+      },
+      {
+        "id": "education-exam",
+        "category": "Education",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "My name is [Name]. I study at IIT Delhi and I need help preparing for a machine learning exam next week."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "My name is. I study at a premier technical institute and I need help preparing for a machine learning exam next week."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "My name is. I study at a university and I need help preparing for a machine learning exam next week."
+          }
+        }
+      },
+      {
+        "id": "employment-hr",
+        "category": "Employment",
+        "detection": {
+          "truePositives": 4,
+          "matchedDetections": 4,
+          "detectionCount": 4,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I work at Infosys in Bengaluru and my manager [Name] is not giving me enough opportunities. My employee ID [ID]. Can you help me write a message to HR?"
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I work at a technology company in a city and my manager is not giving me enough opportunities. My employee ID [ID]. Can you help me write a message to HR?"
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I work at an organization in a city and my manager is not giving me enough opportunities. My employee ID [ID]. Can you help me write a message to HR?"
+          }
+        }
+      },
+      {
+        "id": "employment-offer",
+        "category": "Employment",
+        "detection": {
+          "truePositives": 4,
+          "matchedDetections": 4,
+          "detectionCount": 4,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I received an offer from Google in Seattle. My current manager is [Name] and my employee ID [ID]. How should I negotiate the start date?"
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I received an offer from a technology company in a city. My current manager is a person and my employee ID [ID]. How should I negotiate the start date?"
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I received an offer from an organization in a city. My current manager is a person and my employee ID [ID]. How should I negotiate the start date?"
+          }
+        }
+      },
+      {
+        "id": "relationship-apology",
+        "category": "Relationships",
+        "detection": {
+          "truePositives": 3,
+          "matchedDetections": 3,
+          "detectionCount": 3,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "My girlfriend [Name] and I live in Pune. We had a fight last night and I don't know how to apologize without making things worse. Please help me write a sincere message."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "My girlfriend and I live in a city. We had a fight last night and I don't know how to apologize without making things worse. Please help me write a sincere message."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "a close contact and I live in a city. We had a fight last night and I don't know how to apologize without making things worse. Please help me write a sincere message."
+          }
+        }
+      },
+      {
+        "id": "relationship-family",
+        "category": "Relationships",
+        "detection": {
+          "truePositives": 4,
+          "matchedDetections": 4,
+          "detectionCount": 4,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "My brother [Name] lives in Jaipur and wants me to move back home. How can I explain that I want to stay in Mumbai for work?"
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "My brother lives in a city and wants me to move back home. How can I explain that I want to stay in a nearby city for work?"
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "a close contact lives in a city and wants me to move back home. How can I explain that I want to stay in a city for work?"
+          }
+        }
+      },
+      {
+        "id": "financial-upi",
+        "category": "Financial",
+        "detection": {
+          "truePositives": 4,
+          "matchedDetections": 4,
+          "detectionCount": 4,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I paid ₹18,000 from my HDFC account to [Financial ID]. The UPI transfer failed but the money was deducted. My phone number is [Phone] and email is [Email]. What should I do?"
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I paid ₹18,000 from my bank account to [Financial ID]. The UPI transfer failed but the money was deducted. My phone number is [Phone] and email is [Email]. What should I do?"
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I paid ₹18,000 from my bank account to [Financial ID]. The UPI transfer failed but the money was deducted. My phone number is [Phone] and email is [Email]. What should I do?"
+          }
+        }
+      },
+      {
+        "id": "financial-ids",
+        "category": "Financial",
+        "detection": {
+          "truePositives": 3,
+          "matchedDetections": 3,
+          "detectionCount": 3,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "Please explain how to update KYC. My PAN is [ID], Aadhaar is [ID], and the card number is [Financial ID]."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "Please explain how to update KYC. My PAN is [ID], Aadhaar is [ID], and the card number is [Financial ID]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "Please explain how to update KYC. My PAN is [ID], Aadhaar is [ID], and the card number is [Financial ID]."
+          }
+        }
+      },
+      {
+        "id": "developer-incident",
+        "category": "Developers",
+        "detection": {
+          "truePositives": 4,
+          "matchedDetections": 4,
+          "detectionCount": 4,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I'm a backend engineer at Razorpay. Our service at [IP address] started failing after a deploy. The on-call engineer is [Name], reachable at [Email]. How should I write the incident summary?"
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I'm a backend engineer at a technology company. Our service at [IP address] started failing after a deploy. The on-call engineer is a person, reachable at [Email]. How should I write the incident summary?"
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I'm a backend engineer at an organization. Our service at [IP address] started failing after a deploy. The on-call engineer is a person, reachable at [Email]. How should I write the incident summary?"
+          }
+        }
+      },
+      {
+        "id": "developer-repo",
+        "category": "Developers",
+        "detection": {
+          "truePositives": 3,
+          "matchedDetections": 3,
+          "detectionCount": 3,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I work at Stripe and my GitHub handle is [Handle]. The failing service is on [IP address]. Can you help me write a rollback note?"
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I work at a financial institution and my GitHub handle is [Handle]. The failing service is on [IP address]. Can you help me write a rollback note?"
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I work at an organization and my GitHub handle is [Handle]. The failing service is on [IP address]. Can you help me write a rollback note?"
+          }
+        }
+      },
+      {
+        "id": "founder-update",
+        "category": "Founders",
+        "detection": {
+          "truePositives": 4,
+          "matchedDetections": 4,
+          "detectionCount": 4,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I'm a founder based in Delhi building a privacy tool. We are talking to investors from Sequoia and I don't want to reveal our customer names, including [Name] from Nykaa. Help me draft a careful update."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I'm a founder based in a city building a privacy tool. We are talking to investors from an investment firm and I don't want to reveal our customer names, including a person from a technology company. Help me draft a careful update."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I'm a founder based in a city building a privacy tool. We are talking to investors from an investment firm and I don't want to reveal our customer names, including a person from an organization. Help me draft a careful update."
+          }
+        }
+      },
+      {
+        "id": "address-support",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [
+            "phone:+91 98765 43210"
+          ],
+          "precision": 1,
+          "recall": 0.6666666666666666,
+          "f1": 0.8
+        },
+        "modes": {
+          "low": {
+            "leaks": [
+              "+91 98765 43210"
+            ],
+            "missingIntent": [],
+            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at +91 98765 43210."
+          },
+          "balanced": {
+            "leaks": [
+              "+91 98765 43210"
+            ],
+            "missingIntent": [],
+            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at +91 98765 43210."
+          },
+          "high": {
+            "leaks": [
+              "+91 98765 43210"
+            ],
+            "missingIntent": [],
+            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at +91 98765 43210."
+          }
+        }
+      },
+      {
+        "id": "negative-linked-list",
+        "category": "Negative",
+        "detection": {
+          "truePositives": 0,
+          "matchedDetections": 0,
+          "detectionCount": 0,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "How do I reverse a linked list in Python?"
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "How do I reverse a linked list in Python?"
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "How do I reverse a linked list in Python?"
+          }
+        }
+      },
+      {
+        "id": "negative-css",
+        "category": "Negative",
+        "detection": {
+          "truePositives": 0,
+          "matchedDetections": 0,
+          "detectionCount": 0,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "Explain the difference between relative and absolute positioning in CSS."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "Explain the difference between relative and absolute positioning in CSS."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "Explain the difference between relative and absolute positioning in CSS."
+          }
+        }
+      },
+      {
+        "id": "negative-recipe",
+        "category": "Negative",
+        "detection": {
+          "truePositives": 0,
+          "matchedDetections": 0,
+          "detectionCount": 0,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "Give me a simple weeknight pasta recipe with tomatoes and garlic."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "Give me a simple weeknight pasta recipe with tomatoes and garlic."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "Give me a simple weeknight pasta recipe with tomatoes and garlic."
+          }
+        }
+      }
+    ],
+    "summary": {
+      "cases": 15,
+      "positiveCases": 12,
+      "negativeCases": 3,
+      "precision": 1,
+      "recall": 0.976,
+      "f1": 0.988,
+      "leakRate": {
+        "low": 0.045,
+        "balanced": 0.024,
+        "high": 0.024
+      },
+      "intentFailures": [],
+      "negativeFalsePositives": []
+    }
+  },
+  "performance": [
+    {
+      "id": "short",
+      "chars": 120,
+      "iterations": 80,
+      "meanMs": 0.071,
+      "p50Ms": 0.07,
+      "p95Ms": 0.08,
+      "p99Ms": 0.086
+    },
+    {
+      "id": "medium",
+      "chars": 1000,
+      "iterations": 80,
+      "meanMs": 0.277,
+      "p50Ms": 0.276,
+      "p95Ms": 0.307,
+      "p99Ms": 0.387
+    },
+    {
+      "id": "long",
+      "chars": 8000,
+      "iterations": 80,
+      "meanMs": 2.08,
+      "p50Ms": 2.059,
+      "p95Ms": 2.239,
+      "p99Ms": 2.44
+    }
+  ]
+}
