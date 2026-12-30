@@ -120,6 +120,36 @@ export const STOP_WORDS = new Set([
   "very", "really", "about", "into", "over", "after", "before", "because",
 ]);
 
+export const NEIGHBORHOODS = [
+  "koramangala", "indiranagar", "whitefield", "hsr layout", "jayanagar",
+  "bandra", "andheri", "powai", "juhu", "colaba", "lower parel",
+  "connaught place", "hauz khas", "saket", "dwarka", "gurgaon sector",
+  "salt lake", "park street", "banjara hills", "jubilee hills",
+  "t nagar", "adyar", "anna nagar", "koregaon park", "kothrud",
+  "brooklyn", "manhattan", "queens", "soho", "shoreditch", "camden",
+];
+
+export const HOSPITALS = [
+  "aiims", "apollo", "apollo hospital", "fortis", "max hospital",
+  "medanta", "narayana health", "manipal hospital", "lilavati",
+  "kokilaben", "tata memorial", "nimhans", "cmc vellore",
+];
+
+export const JOB_TITLES = [
+  "software engineer", "backend engineer", "frontend engineer", "full stack engineer",
+  "data scientist", "product manager", "engineering manager", "hr manager",
+  "account manager", "sales manager", "project manager", "business analyst",
+  "devops engineer", "machine learning engineer", "research scientist",
+  "founder", "co-founder", "intern", "consultant", "analyst",
+];
+
+export const COMMON_WORD_NAMES = new Set([
+  "grace", "rose", "mark", "will", "may", "june", "april", "hope", "faith",
+  "bill", "jack", "frank", "amber", "ruby", "pearl", "olive", "ivy", "hazel",
+  "summer", "autumn", "angel", "king", "prince", "joy", "sunny", "art",
+  "drew", "jean", "pat", "robin", "carol", "holly", "daisy", "violet",
+]);
+
 export const GENERIC_ORG_WORDS = new Set([
   "startup", "company", "firm", "agency", "organization", "organisation",
   "team", "workplace", "office", "business", "studio", "lab", "university",
@@ -137,3 +167,6 @@ export const REGION_SET = toLookup(REGIONS);
 export const COUNTRY_SET = toLookup(COUNTRIES);
 export const SCHOOL_SET = toLookup(SCHOOLS);
 export const ORGANIZATION_SET = toLookup(ORGANIZATIONS);
+export const NEIGHBORHOOD_SET = toLookup(NEIGHBORHOODS);
+export const HOSPITAL_SET = toLookup(HOSPITALS);
+export const JOB_TITLE_SET = toLookup(JOB_TITLES);

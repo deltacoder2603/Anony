@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { anonymizePrompt, detectOnly } from "../src/lib/anonymize/engine";
+import { anonymizePrompt, clearAnonymizeCache, detectOnly } from "../src/lib/anonymize/engine";
 import type { PrivacyLevel } from "../src/lib/anonymize/types";
 import { BENCHMARK_CASES, PERFORMANCE_SIZES } from "./dataset";
 import {
@@ -118,11 +118,13 @@ function runPerformance() {
   return PERFORMANCE_SIZES.map((size) => {
     const prompt = makePrompt(size.chars);
     for (let i = 0; i < 20; i += 1) {
+      clearAnonymizeCache();
       anonymizePrompt(prompt, { privacyLevel: "balanced" });
     }
 
     const samples: number[] = [];
     for (let i = 0; i < 80; i += 1) {
+      clearAnonymizeCache();
       const start = performance.now();
       anonymizePrompt(prompt, { privacyLevel: "balanced" });
       samples.push(performance.now() - start);

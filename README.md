@@ -52,9 +52,16 @@ npm start        # serve the production build
 ## Privacy architecture
 
 - Prompt analysis happens in the browser
+- Detection uses separate regex, dictionary, and contextual recognizers
+- Overlaps are resolved before any replacement is applied
+- Low, Balanced, and High use separate transformation policies
+- The output is checked again for remaining direct identifiers
+- Optional local NER is not bundled; if a model is added later it must stay on-device
 - The current app does not store prompts
 - The current app does not call an external LLM
 - You control the privacy level and can edit the output
+
+Confidence scores are heuristic review aids, not calibrated probabilities. Risk labels describe remaining combinations of details. They do not measure the chance of re-identification.
 
 See [PRIVACY.md](./PRIVACY.md) and `/privacy-policy` for the draft policy.
 
@@ -67,7 +74,7 @@ Documented scenarios live in [docs/TEST_CASES.md](./docs/TEST_CASES.md). Automat
 ```text
 src/app                 Pages and layout
 src/components          Marketing, workspace, and UI
-src/lib/anonymize       Local detection and rewriting engine
+src/lib/anonymize       Local multi-stage anonymization pipeline
 src/lib/examples.ts     Example prompts
 benchmarks              Labeled quality and latency benchmarks
 ```

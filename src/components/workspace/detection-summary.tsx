@@ -1,4 +1,10 @@
-import type { DetectedEntity, DetectionSummary } from "@/lib/anonymize/types";
+import type { AnonymizeResult, DetectedEntity } from "@/lib/anonymize/types";
+
+function confidenceLabel(score: number): string {
+  if (score >= 0.8) return "High";
+  if (score >= 0.55) return "Medium";
+  return "Low";
+}
 
 function Group({
   title,
@@ -16,13 +22,21 @@ function Group({
       {items.length === 0 ? (
         <p className="mt-3 text-sm text-muted-foreground">None detected</p>
       ) : (
-        <ul className="mt-3 space-y-1.5">
+        <ul className="mt-3 space-y-2">
           {items.map((item) => (
-            <li key={item.id} className="flex items-start justify-between gap-3 text-sm">
-              <span className="text-foreground">{item.text}</span>
-              <span className="shrink-0 text-xs text-muted-foreground">
-                {item.action === "preserved" ? "kept" : item.action}
-              </span>
+            <li key={item.id} className="text-sm">
+              <div className="flex items-start justify-between gap-3">
+                <span className="text-foreground">{item.text}</span>
+                <span className="shrink-0 text-xs text-muted-foreground">
+                  {item.action === "preserved" ? "kept" : item.action}
+                </span>
+              </div>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {confidenceLabel(item.confidence)} confidence
+                {item.replacement && item.action !== "preserved"
+                  ? ` · ${item.text} → ${item.replacement || "removed"}`
+                  : ""}
+              </p>
             </li>
           ))}
         </ul>
@@ -31,22 +45,94 @@ function Group({
   );
 }
 
-export function DetectionSummaryPanel({ summary }: { summary: DetectionSummary }) {
+export function DetectionSummaryPanel({ result }: { result: AnonymizeResult }) {
+  const { summary } = result;
+
   return (
-    <section className="space-y-3">
+    <section className="space-y-4">
       <div>
         <h2 className="text-sm font-medium">Detection summary</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Counts below come from the current prompt. Nothing is estimated.
         </p>
       </div>
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+
+      <div className="grid gap-3 md:grid-cols-3">
+        <div className="rounded-xl border border-border bg-card p-4">
+          <p className="text-xs text-muted-foreground">Remaining risk</p>
+          <p className="mt-1 text-sm font-medium capitalize">{result.risk.level}</p>
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">{result.risk.disclaimer}</p>
+        </div>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <p className="text-xs text-muted-foreground">Validation</p>
+          <p className="mt-1 text-sm font-medium">
+            {result.validation.ok ? "No remaining direct identifiers found" : "Review recommended"}
+          </p>
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">
+            {result.validation.issues[0]?.message ??
+              "The output was checked again after anonymization."}
+          </p>
+        </div>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <p className="text-xs text-muted-foreground">Needs review</p>
+          <p className="mt-1 text-sm font-medium">{result.uncertain.length}</p>
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">
+            Low-confidence detections are left unchanged so you can decide.
+          </p>
+        </div>
+      </div>
+
+      {result.risk.factors.length > 0 && (
+        <div className="rounded-xl border border-border bg-card p-4">
+          <h3 className="text-sm font-medium">Why this risk level</h3>
+          <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+            {result.risk.factors.map((factor) => (
+              <li key={factor.id}>{factor.label}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         <Group title="Personal identifiers detected" items={summary.personalIdentifiers} />
+        <Group title="Contact details detected" items={summary.contactDetails} />
         <Group title="Locations detected" items={summary.locations} />
         <Group title="Organizations detected" items={summary.organizations} />
-        <Group title="Contact details detected" items={summary.contactDetails} />
-        <Group title="Contextual identifiers generalized" items={summary.contextualIdentifiers} />
+        <Group title="Financial identifiers detected" items={summary.financialIdentifiers} />
+        <Group title="Contextual identifiers detected" items={summary.contextualIdentifiers} />
       </div>
+
+      {result.explanations.length > 0 && (
+        <div className="rounded-xl border border-border bg-card p-4">
+          <h3 className="text-sm font-medium">What changed</h3>
+          <ul className="mt-3 space-y-2">
+            {result.explanations.map((item) => (
+              <li key={item.id} className="text-sm">
+                <p>
+                  {item.original} → {item.replacement}
+                </p>
+                <p className="text-xs text-muted-foreground">{item.reason}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {result.uncertain.length > 0 && (
+        <div className="rounded-xl border border-border bg-card p-4">
+          <h3 className="text-sm font-medium">Uncertain detections</h3>
+          <p className="mt-1 text-xs text-muted-foreground">
+            These matches were weak, so Anony did not rewrite them automatically.
+          </p>
+          <ul className="mt-3 space-y-1 text-sm">
+            {result.uncertain.map((item) => (
+              <li key={item.id}>
+                {item.text} · {item.type}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

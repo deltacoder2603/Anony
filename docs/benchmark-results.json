@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-30T04:32:37.402Z",
+  "measuredAt": "2026-12-30T05:25:58.792Z",
   "node": "v22.23.1",
   "quality": {
     "cases": [
@@ -56,12 +56,12 @@
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My name is. I study at a premier technical institute and I need help preparing for a machine learning exam next week."
+            "output": "My name is a person. I study at a premier technical institute and I need help preparing for a machine learning exam next week."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My name is. I study at a university and I need help preparing for a machine learning exam next week."
+            "output": "My name is a person. I study at a university and I need help preparing for a machine learning exam next week."
           }
         }
       },
@@ -71,12 +71,14 @@
         "detection": {
           "truePositives": 4,
           "matchedDetections": 4,
-          "detectionCount": 4,
-          "falsePositives": [],
+          "detectionCount": 5,
+          "falsePositives": [
+            "my manager"
+          ],
           "missed": [],
-          "precision": 1,
+          "precision": 0.8,
           "recall": 1,
-          "f1": 1
+          "f1": 0.888888888888889
         },
         "modes": {
           "low": {
@@ -92,7 +94,7 @@
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I work at an organization in a city and my manager is not giving me enough opportunities. My employee ID [ID]. Can you help me write a message to HR?"
+            "output": "I work at an organization in a city and a close contact is not giving me enough opportunities. My employee ID [ID]. Can you help me write a message to HR?"
           }
         }
       },
@@ -133,12 +135,14 @@
         "detection": {
           "truePositives": 3,
           "matchedDetections": 3,
-          "detectionCount": 3,
-          "falsePositives": [],
+          "detectionCount": 4,
+          "falsePositives": [
+            "had a fight"
+          ],
           "missed": [],
-          "precision": 1,
+          "precision": 0.75,
           "recall": 1,
-          "f1": 1
+          "f1": 0.8571428571428571
         },
         "modes": {
           "low": {
@@ -154,7 +158,7 @@
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "a close contact and I live in a city. We had a fight last night and I don't know how to apologize without making things worse. Please help me write a sincere message."
+            "output": "a close contact and I live in a city. We last night and I don't know how to apologize without making things worse. Please help me write a sincere message."
           }
         }
       },
@@ -195,12 +199,14 @@
         "detection": {
           "truePositives": 4,
           "matchedDetections": 4,
-          "detectionCount": 4,
-          "falsePositives": [],
+          "detectionCount": 5,
+          "falsePositives": [
+            "₹18,000"
+          ],
           "missed": [],
-          "precision": 1,
+          "precision": 0.8,
           "recall": 1,
-          "f1": 1
+          "f1": 0.888888888888889
         },
         "modes": {
           "low": {
@@ -216,7 +222,7 @@
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I paid ₹18,000 from my bank account to [Financial ID]. The UPI transfer failed but the money was deducted. My phone number is [Phone] and email is [Email]. What should I do?"
+            "output": "I paid a specific amount from my bank account to [Financial ID]. The UPI transfer failed but the money was deducted. My phone number is [Phone] and email is [Email]. What should I do?"
           }
         }
       },
@@ -257,12 +263,14 @@
         "detection": {
           "truePositives": 4,
           "matchedDetections": 4,
-          "detectionCount": 4,
-          "falsePositives": [],
+          "detectionCount": 5,
+          "falsePositives": [
+            "backend engineer"
+          ],
           "missed": [],
-          "precision": 1,
+          "precision": 0.8,
           "recall": 1,
-          "f1": 1
+          "f1": 0.888888888888889
         },
         "modes": {
           "low": {
@@ -278,7 +286,7 @@
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I'm a backend engineer at an organization. Our service at [IP address] started failing after a deploy. The on-call engineer is a person, reachable at [Email]. How should I write the incident summary?"
+            "output": "I'm a professional at an organization. Our service at [IP address] started failing after a deploy. The on-call engineer is a person, reachable at [Email]. How should I write the incident summary?"
           }
         }
       },
@@ -319,12 +327,14 @@
         "detection": {
           "truePositives": 4,
           "matchedDetections": 4,
-          "detectionCount": 4,
-          "falsePositives": [],
+          "detectionCount": 5,
+          "falsePositives": [
+            "founder"
+          ],
           "missed": [],
-          "precision": 1,
+          "precision": 0.8,
           "recall": 1,
-          "f1": 1
+          "f1": 0.888888888888889
         },
         "modes": {
           "low": {
@@ -340,7 +350,7 @@
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I'm a founder based in a city building a privacy tool. We are talking to investors from an investment firm and I don't want to reveal our customer names, including a person from an organization. Help me draft a careful update."
+            "output": "I'm a professional based in a city building a privacy tool. We are talking to investors from an investment firm and I don't want to reveal our customer names, including a person from an organization. Help me draft a careful update."
           }
         }
       },
@@ -348,38 +358,154 @@
         "id": "address-support",
         "category": "Personal",
         "detection": {
-          "truePositives": 2,
-          "matchedDetections": 1,
-          "detectionCount": 1,
+          "truePositives": 3,
+          "matchedDetections": 2,
+          "detectionCount": 2,
           "falsePositives": [],
-          "missed": [
-            "phone:+91 98765 43210"
-          ],
+          "missed": [],
           "precision": 1,
-          "recall": 0.6666666666666666,
-          "f1": 0.8
+          "recall": 1,
+          "f1": 1
         },
         "modes": {
           "low": {
-            "leaks": [
-              "+91 98765 43210"
-            ],
+            "leaks": [],
             "missingIntent": [],
-            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at +91 98765 43210."
+            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at [Phone]."
           },
           "balanced": {
-            "leaks": [
-              "+91 98765 43210"
-            ],
+            "leaks": [],
             "missingIntent": [],
-            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at +91 98765 43210."
+            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at [Phone]."
           },
           "high": {
-            "leaks": [
-              "+91 98765 43210"
-            ],
+            "leaks": [],
             "missingIntent": [],
-            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at +91 98765 43210."
+            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at [Phone]."
+          }
+        }
+      },
+      {
+        "id": "phone-spaced-india",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 3,
+          "matchedDetections": 3,
+          "detectionCount": 3,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "You can reach [Name] at [Phone] or [Email]."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "You can reach a person at [Phone] or [Email]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "You can reach a person at [Phone] or [Email]."
+          }
+        }
+      },
+      {
+        "id": "ifsc-pin",
+        "category": "Financial",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "My salary account IFSC is [ID] and the PIN code is [Postal code]. How do I update KYC?"
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "My salary account IFSC is [ID] and the PIN code is [Postal code]. How do I update KYC?"
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "My salary account IFSC is [ID] and the PIN code is [Postal code]. How do I update KYC?"
+          }
+        }
+      },
+      {
+        "id": "multiword-city",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I moved from New Delhi to New York and need help updating my resume."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I moved from a city to a nearby city and need help updating my resume."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "I moved from a city to a city and need help updating my resume."
+          }
+        }
+      },
+      {
+        "id": "mixed-hindi-english",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "मेरा email [Email] है और phone [Phone] है. Help me write a support message."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "मेरा email [Email] है और phone [Phone] है. Help me write a support message."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "output": "मेरा email [Email] है और phone [Phone] है. Help me write a support message."
           }
         }
       },
@@ -478,16 +604,16 @@
       }
     ],
     "summary": {
-      "cases": 15,
-      "positiveCases": 12,
+      "cases": 19,
+      "positiveCases": 16,
       "negativeCases": 3,
-      "precision": 1,
-      "recall": 0.976,
-      "f1": 0.988,
+      "precision": 0.909,
+      "recall": 1,
+      "f1": 0.952,
       "leakRate": {
-        "low": 0.045,
-        "balanced": 0.024,
-        "high": 0.024
+        "low": 0,
+        "balanced": 0,
+        "high": 0
       },
       "intentFailures": [],
       "negativeFalsePositives": []
@@ -498,28 +624,28 @@
       "id": "short",
       "chars": 120,
       "iterations": 80,
-      "meanMs": 0.071,
-      "p50Ms": 0.07,
-      "p95Ms": 0.08,
-      "p99Ms": 0.086
+      "meanMs": 0.198,
+      "p50Ms": 0.193,
+      "p95Ms": 0.224,
+      "p99Ms": 0.476
     },
     {
       "id": "medium",
       "chars": 1000,
       "iterations": 80,
-      "meanMs": 0.277,
-      "p50Ms": 0.276,
-      "p95Ms": 0.307,
-      "p99Ms": 0.387
+      "meanMs": 0.792,
+      "p50Ms": 0.762,
+      "p95Ms": 0.906,
+      "p99Ms": 1.273
     },
     {
       "id": "long",
       "chars": 8000,
       "iterations": 80,
-      "meanMs": 2.08,
-      "p50Ms": 2.059,
-      "p95Ms": 2.239,
-      "p99Ms": 2.44
+      "meanMs": 6.208,
+      "p50Ms": 6.118,
+      "p95Ms": 6.676,
+      "p99Ms": 7.206
     }
   ]
 }

@@ -1,24 +1,24 @@
 # Anony benchmark results
 
-Measured: 2026-12-30T04:32:37.402Z
+Measured: 2026-12-30T05:25:58.792Z
 Runtime: Node v22.23.1
 
 These numbers come from `npm run bench`. They describe the current local engine on this machine.
 
 ## Detection quality
 
-- Cases: 15 (12 labeled, 3 negative)
-- Precision: 1
-- Recall: 0.976
-- F1: 0.988
+- Cases: 19 (16 labeled, 3 negative)
+- Precision: 0.909
+- Recall: 1
+- F1: 0.952
 
 ## Leak rate
 
 Share of labeled identifiers that still appear in the anonymized prompt.
 
-- Low: 0.045
-- Balanced: 0.024
-- High: 0.024
+- Low: 0
+- Balanced: 0
+- High: 0
 
 ## Intent preservation
 
@@ -32,9 +32,9 @@ No identifiers were detected on the negative prompts.
 
 | Size | Chars | Mean ms | p50 ms | p95 ms | p99 ms |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| short | 120 | 0.071 | 0.07 | 0.08 | 0.086 |
-| medium | 1000 | 0.277 | 0.276 | 0.307 | 0.387 |
-| long | 8000 | 2.08 | 2.059 | 2.239 | 2.44 |
+| short | 120 | 0.198 | 0.193 | 0.224 | 0.476 |
+| medium | 1000 | 0.792 | 0.762 | 0.906 | 1.273 |
+| long | 8000 | 6.208 | 6.118 | 6.676 | 7.206 |
 
 ## Case notes
 
@@ -54,9 +54,9 @@ No identifiers were detected on the negative prompts.
 
 ### employment-hr
 
-- Detection F1: 1
+- Detection F1: 0.889
 - Missed: none
-- Extra detections: none
+- Extra detections: my manager
 - Balanced leaks: none
 
 ### employment-offer
@@ -68,9 +68,9 @@ No identifiers were detected on the negative prompts.
 
 ### relationship-apology
 
-- Detection F1: 1
+- Detection F1: 0.857
 - Missed: none
-- Extra detections: none
+- Extra detections: had a fight
 - Balanced leaks: none
 
 ### relationship-family
@@ -82,9 +82,9 @@ No identifiers were detected on the negative prompts.
 
 ### financial-upi
 
-- Detection F1: 1
+- Detection F1: 0.889
 - Missed: none
-- Extra detections: none
+- Extra detections: ₹18,000
 - Balanced leaks: none
 
 ### financial-ids
@@ -96,9 +96,9 @@ No identifiers were detected on the negative prompts.
 
 ### developer-incident
 
-- Detection F1: 1
+- Detection F1: 0.889
 - Missed: none
-- Extra detections: none
+- Extra detections: backend engineer
 - Balanced leaks: none
 
 ### developer-repo
@@ -110,17 +110,45 @@ No identifiers were detected on the negative prompts.
 
 ### founder-update
 
+- Detection F1: 0.889
+- Missed: none
+- Extra detections: founder
+- Balanced leaks: none
+
+### address-support
+
 - Detection F1: 1
 - Missed: none
 - Extra detections: none
 - Balanced leaks: none
 
-### address-support
+### phone-spaced-india
 
-- Detection F1: 0.8
-- Missed: phone:+91 98765 43210
+- Detection F1: 1
+- Missed: none
 - Extra detections: none
-- Balanced leaks: +91 98765 43210
+- Balanced leaks: none
+
+### ifsc-pin
+
+- Detection F1: 1
+- Missed: none
+- Extra detections: none
+- Balanced leaks: none
+
+### multiword-city
+
+- Detection F1: 1
+- Missed: none
+- Extra detections: none
+- Balanced leaks: none
+
+### mixed-hindi-english
+
+- Detection F1: 1
+- Missed: none
+- Extra detections: none
+- Balanced leaks: none
 
 ### negative-linked-list
 

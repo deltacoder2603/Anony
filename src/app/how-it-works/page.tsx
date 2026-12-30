@@ -32,7 +32,7 @@ export default function HowItWorksPage() {
         {[
           {
             title: "Local analysis",
-            body: "Detection and rewriting run in the browser with regular expressions, dictionaries, and replacement rules.",
+            body: "Detection and rewriting run in the browser with separate recognizers, privacy policies, and a final output check.",
           },
           {
             title: "You stay in control",

@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { anonymizePrompt } from "@/lib/anonymize/engine";
+import { anonymizePrompt, clearAnonymizeCache } from "@/lib/anonymize/engine";
 import { segmentAnonymized, segmentOriginal } from "@/lib/anonymize/highlight";
 import type { AnonymizeResult, PrivacyLevel } from "@/lib/anonymize/types";
 import { copyText } from "@/lib/clipboard";
@@ -100,6 +100,7 @@ export function AnonyWorkspace({
     setResult(null);
     setError(null);
     setShowOriginalHighlights(false);
+    clearAnonymizeCache();
   }
 
   function resetTransformation() {
@@ -291,7 +292,7 @@ export function AnonyWorkspace({
         </div>
       )}
 
-      {result && !compact && <DetectionSummaryPanel summary={result.summary} />}
+      {result && !compact && <DetectionSummaryPanel result={result} />}
     </div>
   );
 }

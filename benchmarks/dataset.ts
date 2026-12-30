@@ -230,6 +230,67 @@ export const BENCHMARK_CASES: BenchmarkCase[] = [
     intent: ["complaint", "courier"],
   },
   {
+    id: "phone-spaced-india",
+    category: "Personal",
+    prompt: "You can reach Aditi Sharma at +91 98765 43210 or aditi.sharma@email.com.",
+    entities: [
+      { text: "Aditi Sharma", type: "name" },
+      { text: "+91 98765 43210", type: "phone" },
+      { text: "aditi.sharma@email.com", type: "email" },
+    ],
+    leaks: {
+      low: ["Aditi Sharma", "+91 98765 43210", "aditi.sharma@email.com"],
+      balanced: ["Aditi Sharma", "+91 98765 43210", "aditi.sharma@email.com"],
+      high: ["Aditi Sharma", "+91 98765 43210", "aditi.sharma@email.com"],
+    },
+    intent: ["reach"],
+  },
+  {
+    id: "ifsc-pin",
+    category: "Financial",
+    prompt: "My salary account IFSC is HDFC0001234 and the PIN code is 208001. How do I update KYC?",
+    entities: [
+      { text: "HDFC0001234", type: "ifsc" },
+      { text: "208001", type: "postal_code" },
+    ],
+    leaks: {
+      low: ["HDFC0001234", "208001"],
+      balanced: ["HDFC0001234", "208001"],
+      high: ["HDFC0001234", "208001"],
+    },
+    intent: ["KYC"],
+  },
+  {
+    id: "multiword-city",
+    category: "Personal",
+    prompt: "I moved from New Delhi to New York and need help updating my resume.",
+    entities: [
+      { text: "New Delhi", type: "location" },
+      { text: "New York", type: "location" },
+    ],
+    leaks: {
+      low: [],
+      balanced: ["New Delhi", "New York"],
+      high: ["New Delhi", "New York"],
+    },
+    intent: ["resume"],
+  },
+  {
+    id: "mixed-hindi-english",
+    category: "Personal",
+    prompt: "मेरा email srikant.pandey@email.com है और phone 9876543210 है. Help me write a support message.",
+    entities: [
+      { text: "srikant.pandey@email.com", type: "email" },
+      { text: "9876543210", type: "phone" },
+    ],
+    leaks: {
+      low: ["srikant.pandey@email.com", "9876543210"],
+      balanced: ["srikant.pandey@email.com", "9876543210"],
+      high: ["srikant.pandey@email.com", "9876543210"],
+    },
+    intent: ["support"],
+  },
+  {
     id: "negative-linked-list",
     category: "Negative",
     prompt: "How do I reverse a linked list in Python?",

@@ -93,6 +93,17 @@ These cases cover the local anonymization engine and the workspace. Automated ch
 9. Clear the workspace.
 10. Submit an empty prompt and confirm the error state.
 
+## Additional engine cases
+
+- Spaced Indian phones such as `+91 98765 43210`
+- Repeated names and multiple people in one prompt
+- Multi-word cities such as New Delhi and New York
+- Mixed Hindi and English prompts that still contain an email or phone
+- Ordinary numbers that are not identifiers
+- IFSC codes and PIN codes with nearby keywords
+
+Automated coverage lives in `src/lib/anonymize/engine.test.ts` and `src/lib/anonymize/pipeline.test.ts`.
+
 ## Privacy modes
 
 - **Low:** direct identifiers such as names, emails, and phones are masked; most context stays.
