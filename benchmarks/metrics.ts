@@ -22,7 +22,13 @@ export function scoreDetection(
   detected: DetectedEntity[],
 ) {
   const expectedSpans = expected
-    .map((entity) => ({ entity, span: findSpan(prompt, entity.text) }))
+    .map((entity) => ({
+      entity,
+      span:
+        entity.start !== undefined && entity.end !== undefined
+          ? { start: entity.start, end: entity.end }
+          : findSpan(prompt, entity.text),
+    }))
     .filter((item): item is { entity: ExpectedEntity; span: Span } => item.span !== null);
 
   const detectedSpans = detected.map((entity) => ({
@@ -50,6 +56,15 @@ export function scoreDetection(
   const recall = expected.length === 0 ? 1 : matchedExpected / expected.length;
   const f1 = precision + recall === 0 ? 0 : (2 * precision * recall) / (precision + recall);
 
+  let exactSpans = 0;
+  for (const item of expectedSpans) {
+    const hit = detectedSpans.some(
+      (detectedItem) =>
+        detectedItem.span.start === item.span.start && detectedItem.span.end === item.span.end,
+    );
+    if (hit) exactSpans += 1;
+  }
+
   return {
     truePositives: matchedExpected,
     matchedDetections: matchedDetected.length,
@@ -59,6 +74,7 @@ export function scoreDetection(
     precision,
     recall,
     f1,
+    exactSpanAccuracy: expected.length === 0 ? 1 : exactSpans / expected.length,
   };
 }
 

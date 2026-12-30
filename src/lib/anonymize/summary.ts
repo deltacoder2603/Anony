@@ -11,6 +11,7 @@ export function summarize(entities: DetectedEntity[]): DetectionSummary {
     organizations: entities.filter((entity) => entity.category === "organization"),
     contactDetails: entities.filter((entity) => entity.category === "contact"),
     financialIdentifiers: entities.filter((entity) => entity.category === "financial"),
+    medicalIdentifiers: entities.filter((entity) => entity.category === "medical"),
     contextualIdentifiers: entities.filter(
       (entity) => entity.category === "contextual" || entity.category === "financial",
     ),

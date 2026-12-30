@@ -1,4 +1,5 @@
 import {
+  CITY_SET,
   GENERIC_ORG_WORDS,
   HOSPITAL_SET,
   ORGANIZATION_SET,
@@ -34,9 +35,18 @@ export function recognizeOrganizations(text: string): RawDetection[] {
     matches,
     text,
     "hospital",
-    /\b(?:[A-Z][A-Za-z.&'-]+\s+){0,3}(?:Hospital|Clinic|Medical Centre|Medical Center)\b/g,
+    /\b(?:[A-Z][A-Za-z.&'-]+\s+){1,3}(?:Hospitals?|Clinic|Labs|Medical Centre|Medical Center)\b/g,
     "pattern.hospital",
-    0.84,
+    0.86,
+  );
+
+  collectRegex(
+    matches,
+    text,
+    "organization",
+    /\b[A-Z][A-Za-z0-9&'-]*(?:\s+[A-Z][A-Za-z0-9.&'-]*){0,4}\s+(?:Pvt\.?\s*Ltd\.?|Private Limited|Ltd\.?|Limited|LLP|Inc\.?|Hospitals?|Clinic|Labs|Healthcare|Diagnostics)\b/g,
+    "pattern.organization_suffix",
+    0.88,
   );
   collectRegex(
     matches,
@@ -48,16 +58,19 @@ export function recognizeOrganizations(text: string): RawDetection[] {
   );
 
   const employerPatterns = [
-    /\b(?:work(?:ing)? at|employed (?:at|by)|intern(?:ing)? at|job at|role at|offer from)\s+([A-Z][A-Za-z0-9&'-]*(?:\s+[A-Z][A-Za-z0-9&'-]*){0,3})/g,
-    /\b(?:my company|our company|the company)\s+([A-Z][A-Za-z0-9&'-]*(?:\s+[A-Z][A-Za-z0-9&'-]*){0,3})/g,
+    /\b(?:work(?:ing)? at|employed (?:at|by)|intern(?:ing)? at|job at|role at|offer from)\s+([A-Z][A-Za-z0-9&'.-]*(?:\s+[A-Z][A-Za-z0-9&'.-]*){0,5})/g,
+    /\b(?:my company|our company|the company)\s+([A-Z][A-Za-z0-9&'.-]*(?:\s+[A-Z][A-Za-z0-9&'.-]*){0,5})/g,
   ];
 
   for (const pattern of employerPatterns) {
     for (const match of text.matchAll(pattern)) {
-      const value = match[1];
+      const value = match[1]
+        ?.replace(/[,:;]+$/, "")
+        .replace(/\b((?:Pvt\.?\s+)?(?:Ltd\.?|Limited)|LLP|Inc\.?)\s+[A-Z].*$/i, "$1")
+        .replace(/\.$/, "");
       if (!value) continue;
       if (GENERIC_ORG_WORDS.has(value.toLowerCase())) continue;
-      const start = (match.index ?? 0) + match[0].lastIndexOf(value);
+      const start = (match.index ?? 0) + match[0].indexOf(value);
       matches.push({
         type: "employer",
         text: value,
@@ -66,6 +79,37 @@ export function recognizeOrganizations(text: string): RawDetection[] {
         confidence: 0.87,
         source: "pattern.employer",
         priority: 78,
+      });
+    }
+  }
+
+  const established = matches.filter((match) =>
+    ["organization", "employer", "hospital", "school"].includes(match.type),
+  );
+  const seenOrgs = new Set<string>();
+  const seenAliasStarts = new Set<number>();
+  for (const org of established) {
+    const orgKey = org.text.toLowerCase();
+    if (seenOrgs.has(orgKey) || org.text.trim().split(/\s+/).length < 2) continue;
+    seenOrgs.add(orgKey);
+    const alias = org.text.split(/\s+/)[0];
+    if (!alias || alias.length < 4 || GENERIC_ORG_WORDS.has(alias.toLowerCase()) || CITY_SET.has(alias.toLowerCase())) {
+      continue;
+    }
+    const aliasPattern = new RegExp(`\\b${alias}\\b`, "g");
+    for (const found of text.matchAll(aliasPattern)) {
+      const start = found.index ?? 0;
+      if (start >= org.start && start < org.end) continue;
+      if (seenAliasStarts.has(start)) continue;
+      seenAliasStarts.add(start);
+      matches.push({
+        type: org.type === "hospital" ? "hospital" : "organization",
+        text: alias,
+        start,
+        end: start + alias.length,
+        confidence: 0.8,
+        source: "pattern.organization_alias",
+        priority: 74,
       });
     }
   }

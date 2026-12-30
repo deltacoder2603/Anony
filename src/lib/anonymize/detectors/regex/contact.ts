@@ -1,3 +1,4 @@
+import { CITY_SET } from "@/lib/anonymize/dictionaries";
 import {
   collectRegex,
   digitsOnly,
@@ -18,26 +19,44 @@ const PHONE_PATTERNS = [
   /(?:\+?\d{1,3}[\s-]?)?(?:\(?\d{2,4}\)?[\s-]?)?\d{3,4}[\s-]?\d{4}\b/g,
 ];
 
-const ADDRESS =
-  /\b\d{1,5}[A-Za-z]?,?\s+[A-Z0-9][A-Za-z0-9.'-]*(?:\s+[A-Z0-9][A-Za-z0-9.'-]*){0,5}\s(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Boulevard|Blvd|Drive|Dr|Nagar|Colony|Marg|Chowk)\b(?:,\s*[A-Z][a-z]+)?/g;
+function isApiEndpoint(value: string): boolean {
+  return (
+    /https?:\/\/(?:api\.|localhost\b|127\.0\.0\.1)/i.test(value) ||
+    /\/v\d+(?:\/|$)/i.test(value) ||
+    /\/health(?:\/|$|\?)/i.test(value)
+  );
+}
 
-function validPhone(value: string): boolean {
+const ADDRESS =
+  /\b\d{1,5}[A-Za-z]?,?\s+[A-Z0-9][A-Za-z0-9.'-]*(?:\s+[A-Z0-9][A-Za-z0-9.'-]*){0,5}\s(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Boulevard|Blvd|Drive|Dr|Nagar|Colony|Marg|Chowk|Market|Bazaar|Bazar)(?:\s+[A-Z][A-Za-z]+)?\b/g;
+
+function validPhone(value: string, text: string, start: number): boolean {
   const digits = digitsOnly(value);
   if (digits.length < 10 || digits.length > 13) return false;
   if (/^(\d)\1+$/.test(digits)) return false;
   if (digits.length === 12 && !digits.startsWith("91")) return false;
-  return true;
+
+  const indianMobile =
+    (digits.length === 10 && /^[6-9]/.test(digits)) ||
+    (digits.length === 12 && digits.startsWith("91") && /^[6-9]/.test(digits.slice(2)));
+  const context = nearbyText(text, start, start + value.length, 32);
+  const phoneContext = /\b(phone|mobile|call|contact|whatsapp|number|tel|reach)\b/.test(context);
+  if (value.trim().startsWith("+")) return true;
+  if (indianMobile && (phoneContext || /[\s-]/.test(value.trim()))) return true;
+  return phoneContext;
 }
 
 export function recognizeContact(text: string): RawDetection[] {
   const matches: RawDetection[] = [];
 
   collectRegex(matches, text, "email", EMAIL, "regex.email", 0.97);
-  collectRegex(matches, text, "url", URL, "regex.url", 0.9);
+  collectRegex(matches, text, "url", URL, "regex.url", 0.9, (value) => !isApiEndpoint(value));
   collectRegex(matches, text, "handle", HANDLE, "regex.handle", 0.86);
 
   for (const pattern of PHONE_PATTERNS) {
-    collectRegex(matches, text, "phone", pattern, "regex.phone", 0.92, validPhone);
+    collectRegex(matches, text, "phone", pattern, "regex.phone", 0.92, (value, start) =>
+      validPhone(value, text, start),
+    );
   }
 
   collectRegex(matches, text, "address", ADDRESS, "regex.address", 0.88);
@@ -51,7 +70,12 @@ export function recognizeContact(text: string): RawDetection[] {
     0.7,
     (value, start) => {
       const context = nearbyText(text, start, start + value.length, 36);
-      return /\b(pin|pincode|pin code|postal|zip|postcode)\b/.test(context);
+      if (/\b(pin|pincode|pin code|postal|zip|postcode)\b/.test(context)) return true;
+      const before = text.slice(Math.max(0, start - 36), start).toLowerCase();
+      if (/\b(road|street|nagar|colony|floor|office|tower|sector|address|bengaluru|bangalore)\b/.test(before)) {
+        return [...CITY_SET].some((city) => before.includes(city));
+      }
+      return [...CITY_SET].some((city) => new RegExp(`\\b${city}\\s*,?\\s*$`).test(before));
     },
   );
 

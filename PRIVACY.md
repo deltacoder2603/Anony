@@ -6,7 +6,7 @@ This draft describes the current local-only version of Anony.
 
 ## Summary
 
-Anony helps you rewrite prompts before you share them with AI platforms. In this version, that rewriting happens in your browser.
+Anony helps you rewrite prompts before you share them with AI platforms. In this version, that rewriting happens in your browser. Detection and anonymization stay on the device. Anony does not upload prompt text for analysis.
 
 ## Prompt handling
 

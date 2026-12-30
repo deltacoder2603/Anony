@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import type { AnonymizeResult, DetectedEntity } from "@/lib/anonymize/types";
 
 function confidenceLabel(score: number): string {
@@ -14,7 +17,7 @@ function Group({
   items: DetectedEntity[];
 }) {
   return (
-    <div className="rounded-xl border border-border bg-card p-4">
+    <div className="flex h-[220px] flex-col rounded-xl border border-border bg-card p-4">
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="text-sm font-medium">{title}</h3>
         <span className="text-xs text-muted-foreground">{items.length}</span>
@@ -22,11 +25,11 @@ function Group({
       {items.length === 0 ? (
         <p className="mt-3 text-sm text-muted-foreground">None detected</p>
       ) : (
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-3 min-h-0 flex-1 space-y-2 overflow-y-auto">
           {items.map((item) => (
             <li key={item.id} className="text-sm">
               <div className="flex items-start justify-between gap-3">
-                <span className="text-foreground">{item.text}</span>
+                <span className="break-words text-foreground">{item.text}</span>
                 <span className="shrink-0 text-xs text-muted-foreground">
                   {item.action === "preserved" ? "kept" : item.action}
                 </span>
@@ -47,6 +50,7 @@ function Group({
 
 export function DetectionSummaryPanel({ result }: { result: AnonymizeResult }) {
   const { summary } = result;
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   return (
     <section className="space-y-4">
@@ -59,18 +63,15 @@ export function DetectionSummaryPanel({ result }: { result: AnonymizeResult }) {
 
       <div className="grid gap-3 md:grid-cols-3">
         <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-xs text-muted-foreground">Remaining risk</p>
+          <p className="text-xs text-muted-foreground">Privacy risk</p>
           <p className="mt-1 text-sm font-medium capitalize">{result.risk.level}</p>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">{result.risk.disclaimer}</p>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
           <p className="text-xs text-muted-foreground">Validation</p>
-          <p className="mt-1 text-sm font-medium">
-            {result.validation.ok ? "No remaining direct identifiers found" : "Review recommended"}
-          </p>
+          <p className="mt-1 text-sm font-medium">{result.validation.statusLabel}</p>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
-            {result.validation.issues[0]?.message ??
-              "The output was checked again after anonymization."}
+            Residual findings: {result.validation.residualCount}. This is not a guarantee of anonymity.
           </p>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
@@ -93,25 +94,89 @@ export function DetectionSummaryPanel({ result }: { result: AnonymizeResult }) {
         </div>
       )}
 
+      <div className="rounded-xl border border-border bg-card p-4">
+        <h3 className="text-sm font-medium">Residual PII validation</h3>
+        <p className="mt-2 text-sm">{result.validation.statusLabel}</p>
+        {result.validation.highRiskFindings.length > 0 && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            High-risk findings: {result.validation.highRiskFindings.join(", ")}
+          </p>
+        )}
+        {result.validation.residualFindings.length > 0 && (
+          <ul className="mt-2 space-y-2 text-sm">
+            {result.validation.residualFindings.map((finding) => (
+              <li key={`${finding.type}:${finding.span}`}>
+                <p>
+                  {finding.type} · {finding.severity} · {finding.span}
+                </p>
+                <p className="text-xs text-muted-foreground">{finding.suggestion}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {result.validation.warnings.length > 0 && (
+          <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+            {result.validation.warnings.map((warning) => (
+              <li key={warning}>{warning}</li>
+            ))}
+          </ul>
+        )}
+        <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+          {result.validation.remediation.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         <Group title="Personal identifiers detected" items={summary.personalIdentifiers} />
         <Group title="Contact details detected" items={summary.contactDetails} />
         <Group title="Locations detected" items={summary.locations} />
         <Group title="Organizations detected" items={summary.organizations} />
         <Group title="Financial identifiers detected" items={summary.financialIdentifiers} />
+        <Group title="Medical identifiers detected" items={summary.medicalIdentifiers} />
         <Group title="Contextual identifiers detected" items={summary.contextualIdentifiers} />
       </div>
 
       {result.explanations.length > 0 && (
         <div className="rounded-xl border border-border bg-card p-4">
           <h3 className="text-sm font-medium">What changed</h3>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-3 max-h-[240px] space-y-2 overflow-y-auto">
             {result.explanations.map((item) => (
               <li key={item.id} className="text-sm">
-                <p>
+                <p className="break-words">
                   {item.original} → {item.replacement}
                 </p>
                 <p className="text-xs text-muted-foreground">{item.reason}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <button
+        type="button"
+        className="text-sm text-muted-foreground underline underline-offset-4"
+        onClick={() => setShowAdvanced((current) => !current)}
+      >
+        {showAdvanced ? "Hide advanced details" : "Show advanced details"}
+      </button>
+
+      {showAdvanced && (
+        <div className="rounded-xl border border-border bg-card p-4">
+          <h3 className="text-sm font-medium">Detection explanation</h3>
+          <ul className="mt-3 max-h-[240px] space-y-2 overflow-y-auto text-sm">
+            {result.entities.map((entity) => (
+              <li key={entity.id}>
+                <p>
+                  {entity.text} · {entity.type} · {entity.confidence.toFixed(2)}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {entity.explanation ?? entity.source}
+                  {entity.recognizer ? ` · ${entity.recognizer}` : ""}
+                  {entity.riskCategory ? ` · ${entity.riskCategory} risk` : ""}
+                  {entity.recommendedOperator ? ` · suggested ${entity.recommendedOperator}` : ""}
+                </p>
               </li>
             ))}
           </ul>

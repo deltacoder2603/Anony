@@ -6,6 +6,7 @@ export type EntityCategory =
   | "location"
   | "organization"
   | "financial"
+  | "medical"
   | "contextual";
 
 export type EntityType =
@@ -18,6 +19,7 @@ export type EntityType =
   | "location"
   | "neighborhood"
   | "postal_code"
+  | "hostel"
   | "school"
   | "employer"
   | "organization"
@@ -29,7 +31,14 @@ export type EntityType =
   | "ssn"
   | "upi"
   | "ifsc"
+  | "gstin"
   | "amount"
+  | "passport"
+  | "voter_id"
+  | "driving_licence"
+  | "medical_record"
+  | "diagnosis"
+  | "medication"
   | "ip"
   | "age"
   | "date"
@@ -38,20 +47,31 @@ export type EntityType =
   | "relationship"
   | "job_title"
   | "event"
-  | "identifier";
+  | "identifier"
+  | "secret";
 
-export type EntityAction = "removed" | "generalized" | "preserved" | "tokenized";
+export type EntityAction = "removed" | "generalized" | "preserved" | "tokenized" | "masked" | "replaced";
 
 export type ConfidenceBand = "high" | "medium" | "low";
 
 export type RiskLevel = "low" | "moderate" | "high";
 
-export type TransformationStrategy =
+export type RiskCategory = "direct" | "quasi" | "contextual";
+
+export type OperatorName =
   | "redact"
   | "replace"
   | "generalize"
-  | "tokenize"
+  | "pseudonymize"
+  | "mask"
   | "preserve";
+
+export type TransformationStrategy = OperatorName | "tokenize";
+
+export type ValidationStatus =
+  | "no_known_residual_identifiers"
+  | "potential_sensitive_information_remains"
+  | "high_risk_identifier_detected";
 
 export interface DetectedEntity {
   id: string;
@@ -64,10 +84,16 @@ export interface DetectedEntity {
   action: EntityAction;
   confidence: number;
   source: string;
+  recognizer?: string;
+  evidence?: string[];
+  explanation?: string;
+  recommendedOperator?: OperatorName;
+  riskCategory?: RiskCategory;
   policy?: PrivacyLevel;
   strategy?: TransformationStrategy;
   reason?: string;
   needsReview?: boolean;
+  pseudonym?: string;
 }
 
 export interface RawDetection {
@@ -78,11 +104,21 @@ export interface RawDetection {
   confidence: number;
   source: string;
   priority: number;
+  recognizer?: string;
+  evidence?: string[];
+  explanation?: string;
+  recommendedOperator?: OperatorName;
+  riskCategory?: RiskCategory;
+}
+
+export interface EntityOverride {
+  operator: OperatorName;
 }
 
 export interface AnonymizeOptions {
   privacyLevel: PrivacyLevel;
   thirdPerson?: boolean;
+  overrides?: Record<string, EntityOverride>;
 }
 
 export interface DetectionSummary {
@@ -92,6 +128,7 @@ export interface DetectionSummary {
   contactDetails: DetectedEntity[];
   contextualIdentifiers: DetectedEntity[];
   financialIdentifiers: DetectedEntity[];
+  medicalIdentifiers: DetectedEntity[];
 }
 
 export interface TransformationExplanation {
@@ -124,9 +161,24 @@ export interface ValidationIssue {
   message: string;
 }
 
+export interface ResidualFinding {
+  type: string;
+  severity: "warning" | "error";
+  span: string;
+  suggestion: string;
+}
+
 export interface ValidationResult {
   ok: boolean;
+  status: ValidationStatus;
+  statusLabel: string;
   remainingDirectPii: string[];
+  remainingSpans: string[];
+  residualCount: number;
+  highRiskFindings: string[];
+  residualFindings: ResidualFinding[];
+  warnings: string[];
+  remediation: string[];
   issues: ValidationIssue[];
 }
 
@@ -153,6 +205,7 @@ export const CATEGORY_BY_TYPE: Record<EntityType, EntityCategory> = {
   location: "location",
   neighborhood: "location",
   postal_code: "location",
+  hostel: "location",
   school: "organization",
   employer: "organization",
   organization: "organization",
@@ -164,7 +217,14 @@ export const CATEGORY_BY_TYPE: Record<EntityType, EntityCategory> = {
   ssn: "financial",
   upi: "financial",
   ifsc: "financial",
+  gstin: "financial",
   amount: "financial",
+  passport: "person",
+  voter_id: "person",
+  driving_licence: "person",
+  medical_record: "medical",
+  diagnosis: "medical",
+  medication: "medical",
   ip: "contextual",
   age: "contextual",
   date: "contextual",
@@ -174,6 +234,7 @@ export const CATEGORY_BY_TYPE: Record<EntityType, EntityCategory> = {
   job_title: "contextual",
   event: "contextual",
   identifier: "contextual",
+  secret: "contextual",
 };
 
 export const DIRECT_IDENTIFIER_TYPES = new Set<EntityType>([
@@ -191,12 +252,19 @@ export const DIRECT_IDENTIFIER_TYPES = new Set<EntityType>([
   "ssn",
   "upi",
   "ifsc",
+  "gstin",
+  "passport",
+  "voter_id",
+  "driving_licence",
+  "medical_record",
   "ip",
   "identifier",
+  "secret",
   "dob",
 ]);
 
 export const ENTITY_PRIORITY: Record<EntityType, number> = {
+  secret: 101,
   email: 100,
   url: 95,
   upi: 94,
@@ -205,20 +273,28 @@ export const ENTITY_PRIORITY: Record<EntityType, number> = {
   pan: 91,
   ssn: 90,
   ifsc: 89,
-  phone: 88,
-  ip: 87,
-  bank_account: 86,
-  address: 85,
-  postal_code: 84,
-  dob: 83,
-  school: 80,
-  hospital: 79,
-  employer: 78,
-  organization: 76,
+  gstin: 92,
+  passport: 88,
+  voter_id: 87,
+  driving_licence: 86,
+  phone: 85,
+  ip: 84,
+  bank_account: 83,
+  medical_record: 82,
+  address: 81,
+  postal_code: 80,
+  dob: 79,
+  school: 78,
+  hospital: 77,
+  hostel: 76,
+  employer: 75,
+  organization: 74,
   neighborhood: 72,
   location: 70,
   name: 60,
   handle: 58,
+  diagnosis: 54,
+  medication: 53,
   job_title: 52,
   age: 50,
   date: 48,
@@ -231,3 +307,9 @@ export const ENTITY_PRIORITY: Record<EntityType, number> = {
 
 export const RISK_DISCLAIMER =
   "This is a rule-based review aid. It does not measure the actual probability of re-identification.";
+
+export const VALIDATION_LABELS: Record<ValidationStatus, string> = {
+  no_known_residual_identifiers: "No known residual identifiers detected.",
+  potential_sensitive_information_remains: "Potential sensitive information remains.",
+  high_risk_identifier_detected: "High-risk identifier detected.",
+};

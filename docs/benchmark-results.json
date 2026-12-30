@@ -1,6 +1,7 @@
 {
-  "measuredAt": "2026-12-30T05:25:58.792Z",
+  "measuredAt": "2026-12-30T08:07:23.195Z",
   "node": "v22.23.1",
+  "machine": "darwin arm64",
   "quality": {
     "cases": [
       {
@@ -14,23 +15,30 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I'm [Name], a 22-year-old student at PSIT Kanpur. I'm looking for an internship in Lucknow."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I'm [NAME], a 22-year-old student at PSIT Kanpur. I'm looking for an internship in Lucknow."
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I'm a university student in my early twenties studying at a private engineering institution. I'm looking for internship opportunities in a nearby city."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I'm [PERSON_1], a university student in my early twenties studying at [ORGANIZATION_1]. I'm looking for internship opportunities in a nearby city."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I'm an adult student studying at a university. I'm looking for internship opportunities in a city."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I'm [PERSON_1], an adult student studying at a university. I'm looking for internship opportunities in a city."
           }
         }
       },
@@ -45,23 +53,30 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My name is [Name]. I study at IIT Delhi and I need help preparing for a machine learning exam next week."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My name is [NAME]. I study at IIT Delhi and I need help preparing for a machine learning exam next week."
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My name is a person. I study at a premier technical institute and I need help preparing for a machine learning exam next week."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My name is [PERSON_1]. I study at [ORGANIZATION_1] and I need help preparing for a machine learning exam next week."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My name is a person. I study at a university and I need help preparing for a machine learning exam next week."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My name is [PERSON_1]. I study at a university and I need help preparing for a machine learning exam next week."
           }
         }
       },
@@ -78,23 +93,30 @@
           "missed": [],
           "precision": 0.8,
           "recall": 1,
-          "f1": 0.888888888888889
+          "f1": 0.888888888888889,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I work at Infosys in Bengaluru and my manager [Name] is not giving me enough opportunities. My employee ID [ID]. Can you help me write a message to HR?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work at Infosys in Bengaluru and my manager [NAME] is not giving me enough opportunities. My employee ID is [ID]. Can you help me write a message to HR?"
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I work at a technology company in a city and my manager is not giving me enough opportunities. My employee ID [ID]. Can you help me write a message to HR?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work at [ORGANIZATION_1] in a city and my manager [PERSON_1] is not giving me enough opportunities. My employee ID is [ID]. Can you help me write a message to HR?"
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I work at an organization in a city and a close contact is not giving me enough opportunities. My employee ID [ID]. Can you help me write a message to HR?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work at an organization in a city and a close contact [PERSON_1] is not giving me enough opportunities. My employee ID is [ID]. Can you help me write a message to HR?"
           }
         }
       },
@@ -109,23 +131,30 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I received an offer from Google in Seattle. My current manager is [Name] and my employee ID [ID]. How should I negotiate the start date?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I received an offer from Google in Seattle. My current manager is [NAME] and my employee ID is [ID]. How should I negotiate the start date?"
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I received an offer from a technology company in a city. My current manager is a person and my employee ID [ID]. How should I negotiate the start date?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I received an offer from [ORGANIZATION_1] in a city. My current manager is [PERSON_1] and my employee ID is [ID]. How should I negotiate the start date?"
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I received an offer from an organization in a city. My current manager is a person and my employee ID [ID]. How should I negotiate the start date?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I received an offer from an organization in a city. My current manager is [PERSON_1] and my employee ID is [ID]. How should I negotiate the start date?"
           }
         }
       },
@@ -142,23 +171,30 @@
           "missed": [],
           "precision": 0.75,
           "recall": 1,
-          "f1": 0.8571428571428571
+          "f1": 0.8571428571428571,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My girlfriend [Name] and I live in Pune. We had a fight last night and I don't know how to apologize without making things worse. Please help me write a sincere message."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My girlfriend [NAME] and I live in Pune. We had a fight last night and I don't know how to apologize without making things worse. Please help me write a sincere message."
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My girlfriend and I live in a city. We had a fight last night and I don't know how to apologize without making things worse. Please help me write a sincere message."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My girlfriend [PERSON_1] and I live in a city. We had a fight last night and I don't know how to apologize without making things worse. Please help me write a sincere message."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "a close contact and I live in a city. We last night and I don't know how to apologize without making things worse. Please help me write a sincere message."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "a close contact [PERSON_1] and I live in a city. We [EVENT] last night and I don't know how to apologize without making things worse. Please help me write a sincere message."
           }
         }
       },
@@ -173,23 +209,30 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My brother [Name] lives in Jaipur and wants me to move back home. How can I explain that I want to stay in Mumbai for work?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My brother [NAME] lives in Jaipur and wants me to move back home. How can I explain that I want to stay in Mumbai for work?"
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My brother lives in a city and wants me to move back home. How can I explain that I want to stay in a nearby city for work?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My brother [PERSON_1] lives in a city and wants me to move back home. How can I explain that I want to stay in a nearby city for work?"
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "a close contact lives in a city and wants me to move back home. How can I explain that I want to stay in a city for work?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "a close contact [PERSON_1] lives in a city and wants me to move back home. How can I explain that I want to stay in a city for work?"
           }
         }
       },
@@ -206,23 +249,30 @@
           "missed": [],
           "precision": 0.8,
           "recall": 1,
-          "f1": 0.888888888888889
+          "f1": 0.888888888888889,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I paid ₹18,000 from my HDFC account to [Financial ID]. The UPI transfer failed but the money was deducted. My phone number is [Phone] and email is [Email]. What should I do?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I paid ₹18,000 from my HDFC account to [FINANCIAL]. The UPI transfer failed but the money was deducted. My phone number is [PHONE] and email is [EMAIL]. What should I do?"
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I paid ₹18,000 from my bank account to [Financial ID]. The UPI transfer failed but the money was deducted. My phone number is [Phone] and email is [Email]. What should I do?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I paid ₹18,000 from my [ORGANIZATION_1] account to [FINANCIAL]. The UPI transfer failed but the money was deducted. My phone number is [PHONE] and email is [EMAIL]. What should I do?"
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I paid a specific amount from my bank account to [Financial ID]. The UPI transfer failed but the money was deducted. My phone number is [Phone] and email is [Email]. What should I do?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I paid a specific amount from my bank account to [FINANCIAL]. The UPI transfer failed but the money was deducted. My phone number is [PHONE] and email is [EMAIL]. What should I do?"
           }
         }
       },
@@ -237,23 +287,30 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "Please explain how to update KYC. My PAN is [ID], Aadhaar is [ID], and the card number is [Financial ID]."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please explain how to update KYC. My PAN is [ID], Aadhaar is [ID], and the card number is [FINANCIAL]."
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "Please explain how to update KYC. My PAN is [ID], Aadhaar is [ID], and the card number is [Financial ID]."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please explain how to update KYC. My PAN is [ID], Aadhaar is [ID], and the card number is [FINANCIAL]."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "Please explain how to update KYC. My PAN is [ID], Aadhaar is [ID], and the card number is [Financial ID]."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please explain how to update KYC. My PAN is [ID], Aadhaar is [ID], and the card number is [FINANCIAL]."
           }
         }
       },
@@ -270,23 +327,30 @@
           "missed": [],
           "precision": 0.8,
           "recall": 1,
-          "f1": 0.888888888888889
+          "f1": 0.888888888888889,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I'm a backend engineer at Razorpay. Our service at [IP address] started failing after a deploy. The on-call engineer is [Name], reachable at [Email]. How should I write the incident summary?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I'm a backend engineer at Razorpay. Our service at [IP] started failing after a deploy. The on-call engineer is [NAME], reachable at [EMAIL]. How should I write the incident summary?"
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I'm a backend engineer at a technology company. Our service at [IP address] started failing after a deploy. The on-call engineer is a person, reachable at [Email]. How should I write the incident summary?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I'm a backend engineer at [ORGANIZATION_1]. Our service at [IP] started failing after a deploy. The on-call engineer is [PERSON_1], reachable at [EMAIL]. How should I write the incident summary?"
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I'm a professional at an organization. Our service at [IP address] started failing after a deploy. The on-call engineer is a person, reachable at [Email]. How should I write the incident summary?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I'm a professional at an organization. Our service at [IP] started failing after a deploy. The on-call engineer is [PERSON_1], reachable at [EMAIL]. How should I write the incident summary?"
           }
         }
       },
@@ -301,23 +365,30 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I work at Stripe and my GitHub handle is [Handle]. The failing service is on [IP address]. Can you help me write a rollback note?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work at Stripe and my GitHub handle is [USERNAME]. The failing service is on [IP]. Can you help me write a rollback note?"
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I work at a financial institution and my GitHub handle is [Handle]. The failing service is on [IP address]. Can you help me write a rollback note?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work at [ORGANIZATION_1] and my GitHub handle is [USERNAME]. The failing service is on [IP]. Can you help me write a rollback note?"
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I work at an organization and my GitHub handle is [Handle]. The failing service is on [IP address]. Can you help me write a rollback note?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work at an organization and my GitHub handle is [USERNAME]. The failing service is on [IP]. Can you help me write a rollback note?"
           }
         }
       },
@@ -334,23 +405,30 @@
           "missed": [],
           "precision": 0.8,
           "recall": 1,
-          "f1": 0.888888888888889
+          "f1": 0.888888888888889,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I'm a founder based in Delhi building a privacy tool. We are talking to investors from Sequoia and I don't want to reveal our customer names, including [Name] from Nykaa. Help me draft a careful update."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I'm a founder based in Delhi building a privacy tool. We are talking to investors from Sequoia and I don't want to reveal our customer names, including [NAME] from Nykaa. Help me draft a careful update."
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I'm a founder based in a city building a privacy tool. We are talking to investors from an investment firm and I don't want to reveal our customer names, including a person from a technology company. Help me draft a careful update."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I'm a founder based in a city building a privacy tool. We are talking to investors from [ORGANIZATION_1] and I don't want to reveal our customer names, including [PERSON_1] from [ORGANIZATION_2]. Help me draft a careful update."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "I'm a professional based in a city building a privacy tool. We are talking to investors from an investment firm and I don't want to reveal our customer names, including a person from an organization. Help me draft a careful update."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I'm a professional based in a city building a privacy tool. We are talking to investors from an investment firm and I don't want to reveal our customer names, including [PERSON_1] from an organization. Help me draft a careful update."
           }
         }
       },
@@ -358,30 +436,37 @@
         "id": "address-support",
         "category": "Personal",
         "detection": {
-          "truePositives": 3,
+          "truePositives": 2,
           "matchedDetections": 2,
           "detectionCount": 2,
           "falsePositives": [],
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at [Phone]."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please help me write a complaint. I live at [ADDRESS] and the courier never arrived. You can reach me at [PHONE]."
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at [Phone]."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please help me write a complaint. I live at [ADDRESS] and the courier never arrived. You can reach me at [PHONE]."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "Please help me write a complaint. I live at [Address] and the courier never arrived. You can reach me at [Phone]."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please help me write a complaint. I live at [ADDRESS] and the courier never arrived. You can reach me at [PHONE]."
           }
         }
       },
@@ -396,23 +481,30 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "You can reach [Name] at [Phone] or [Email]."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "You can reach [NAME] at [PHONE] or [EMAIL]."
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "You can reach a person at [Phone] or [Email]."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "You can reach [PERSON_1] at [PHONE] or [EMAIL]."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "You can reach a person at [Phone] or [Email]."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "You can reach [PERSON_1] at [PHONE] or [EMAIL]."
           }
         }
       },
@@ -427,23 +519,30 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My salary account IFSC is [ID] and the PIN code is [Postal code]. How do I update KYC?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My salary account IFSC is [ID] and the PIN code is [PIN]. How do I update KYC?"
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My salary account IFSC is [ID] and the PIN code is [Postal code]. How do I update KYC?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My salary account IFSC is [ID] and the PIN code is [PIN]. How do I update KYC?"
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "My salary account IFSC is [ID] and the PIN code is [Postal code]. How do I update KYC?"
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My salary account IFSC is [ID] and the PIN code is [PIN]. How do I update KYC?"
           }
         }
       },
@@ -458,22 +557,29 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "I moved from New Delhi to New York and need help updating my resume."
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "I moved from a city to a nearby city and need help updating my resume."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "I moved from a city to a city and need help updating my resume."
           }
         }
@@ -489,23 +595,220 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
-            "output": "मेरा email [Email] है और phone [Phone] है. Help me write a support message."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "मेरा email [EMAIL] है और phone [PHONE] है. Help me write a support message."
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
-            "output": "मेरा email [Email] है और phone [Phone] है. Help me write a support message."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "मेरा email [EMAIL] है और phone [PHONE] है. Help me write a support message."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
-            "output": "मेरा email [Email] है और phone [Phone] है. Help me write a support message."
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "मेरा email [EMAIL] है और phone [PHONE] है. Help me write a support message."
+          }
+        }
+      },
+      {
+        "id": "india-ids",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 3,
+          "matchedDetections": 3,
+          "detectionCount": 3,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My passport number is [ID], voter ID is [ID], and driving licence is [ID]."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My passport number is [ID], voter ID is [ID], and driving licence is [ID]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My passport number is [ID], voter ID is [ID], and driving licence is [ID]."
+          }
+        }
+      },
+      {
+        "id": "medical-record",
+        "category": "Medical",
+        "detection": {
+          "truePositives": 4,
+          "matchedDetections": 4,
+          "detectionCount": 4,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The patient registration number is [MEDICAL]. Dr. [NAME] diagnosed diabetes and prescribed metformin."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The patient registration number is [MEDICAL]. Dr. [PERSON_1] diagnosed [MEDICAL] and prescribed [MEDICAL]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The patient registration number is [MEDICAL]. Dr. [PERSON_1] diagnosed a medical detail and prescribed a medical detail."
+          }
+        }
+      },
+      {
+        "id": "hinglish-identity",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 4,
+          "matchedDetections": 4,
+          "detectionCount": 4,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Mera naam [NAME] hai. Mera mobile number [PHONE] hai. Mere father ka naam [NAME] hai. Main Prayagraj mein rehta hoon."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Mera naam [PERSON_1] hai. Mera mobile number [PHONE] hai. Mere father ka naam [PERSON_2] hai. Main a city mein rehta hoon."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Mera naam [PERSON_1] hai. Mera mobile number [PHONE] hai. Mere father ka naam [PERSON_2] hai. Main a city mein rehta hoon."
+          }
+        }
+      },
+      {
+        "id": "repeated-people",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 4,
+          "matchedDetections": 4,
+          "detectionCount": 4,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "[NAME] contacted [NAME]. [NAME] later met [NAME] again."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "[PERSON_1] contacted [PERSON_2]. [PERSON_1] later met [PERSON_2] again."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "[PERSON_1] contacted [PERSON_2]. [PERSON_1] later met [PERSON_2] again."
+          }
+        }
+      },
+      {
+        "id": "technical-preserve",
+        "category": "Developers",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I worked at Microsoft for six months and built a FastAPI application with PostgreSQL and Docker."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I worked at [ORGANIZATION_1] for six months and built a FastAPI application with PostgreSQL and Docker."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I worked at an organization for six months and built a FastAPI application with PostgreSQL and Docker."
           }
         }
       },
@@ -520,22 +823,29 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "How do I reverse a linked list in Python?"
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "How do I reverse a linked list in Python?"
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "How do I reverse a linked list in Python?"
           }
         }
@@ -551,22 +861,29 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "Explain the difference between relative and absolute positioning in CSS."
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "Explain the difference between relative and absolute positioning in CSS."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "Explain the difference between relative and absolute positioning in CSS."
           }
         }
@@ -582,41 +899,1424 @@
           "missed": [],
           "precision": 1,
           "recall": 1,
-          "f1": 1
+          "f1": 1,
+          "exactSpanAccuracy": 1
         },
         "modes": {
           "low": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "Give me a simple weeknight pasta recipe with tomatoes and garlic."
           },
           "balanced": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "Give me a simple weeknight pasta recipe with tomatoes and garlic."
           },
           "high": {
             "leaks": [],
             "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
             "output": "Give me a simple weeknight pasta recipe with tomatoes and garlic."
+          }
+        }
+      },
+      {
+        "id": "negative-reference-code",
+        "category": "Negative",
+        "detection": {
+          "truePositives": 0,
+          "matchedDetections": 0,
+          "detectionCount": 0,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "potential_sensitive_information_remains",
+            "output": "I scored 9876543210 as a reference code."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "potential_sensitive_information_remains",
+            "output": "I scored 9876543210 as a reference code."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "potential_sensitive_information_remains",
+            "output": "I scored 9876543210 as a reference code."
+          }
+        }
+      },
+      {
+        "id": "bank-account-is",
+        "category": "Financial",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My bank account is [FINANCIAL]. Please confirm the transfer."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My bank account is [FINANCIAL]. Please confirm the transfer."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My bank account is [FINANCIAL]. Please confirm the transfer."
+          }
+        }
+      },
+      {
+        "id": "bank-account-no",
+        "category": "Financial",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Account no. [FINANCIAL] should receive the refund."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Account no. [FINANCIAL] should receive the refund."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Account no. [FINANCIAL] should receive the refund."
+          }
+        }
+      },
+      {
+        "id": "bank-account-salary-before",
+        "category": "Financial",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please credit [FINANCIAL] to my salary account."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please credit [FINANCIAL] to my salary account."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please credit [FINANCIAL] to my salary account."
+          }
+        }
+      },
+      {
+        "id": "bank-account-grouped",
+        "category": "Financial",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My account number is [FINANCIAL]."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My account number is [FINANCIAL]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My account number is [FINANCIAL]."
+          }
+        }
+      },
+      {
+        "id": "voter-id-legacy",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My voter ID is [ID]. Please help me draft a correction request."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My voter ID is [ID]. Please help me draft a correction request."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My voter ID is [ID]. Please help me draft a correction request."
+          }
+        }
+      },
+      {
+        "id": "gstin-firm",
+        "category": "Financial",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "GSTIN [ID] is registered to the firm. Please draft a vendor note."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "GSTIN [ID] is registered to the firm. Please draft a vendor note."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "GSTIN [ID] is registered to the firm. Please draft a vendor note."
+          }
+        }
+      },
+      {
+        "id": "medical-invoice",
+        "category": "Medical",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The medical invoice identifier is [MEDICAL]. Help me write a billing query."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The medical invoice identifier is [MEDICAL]. Help me write a billing query."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The medical invoice identifier is [MEDICAL]. Help me write a billing query."
+          }
+        }
+      },
+      {
+        "id": "partial-address-gomti",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I live in [ADDRESS]. Help me write a local complaint."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I live in [ADDRESS]. Help me write a local complaint."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I live in [ADDRESS]. Help me write a local complaint."
+          }
+        }
+      },
+      {
+        "id": "partial-address-sector",
+        "category": "Employment",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My office is at [ADDRESS]. Help me write a commute note."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My office is at [ADDRESS]. Help me write a commute note."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My office is at [ADDRESS]. Help me write a commute note."
+          }
+        }
+      },
+      {
+        "id": "partial-address-civil-lines",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please courier this to [ADDRESS]."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please courier this to [ADDRESS]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please courier this to [ADDRESS]."
+          }
+        }
+      },
+      {
+        "id": "workplace-cyber-city",
+        "category": "Employment",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work from the [ADDRESS] office in [ADDRESS]. Help me write a hybrid-work request."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work from the [ADDRESS] office in [ADDRESS]. Help me write a hybrid-work request."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work from the [ADDRESS] office in [ADDRESS]. Help me write a hybrid-work request."
+          }
+        }
+      },
+      {
+        "id": "reporting-manager-unknown",
+        "category": "Employment",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My reporting manager is [NAME]. Help me write a feedback note."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My reporting manager is [PERSON_1]. Help me write a feedback note."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My reporting manager is [PERSON_1]. Help me write a feedback note."
+          }
+        }
+      },
+      {
+        "id": "supervisor-unknown",
+        "category": "Employment",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please escalate this to my supervisor [NAME]."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please escalate this to my supervisor [PERSON_1]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please escalate this to my supervisor [PERSON_1]."
+          }
+        }
+      },
+      {
+        "id": "family-unknown-name",
+        "category": "Relationships",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My father [NAME] asked me to call. Help me write a short reply."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "My father [PERSON_1] asked me to call. Help me write a short reply."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "a close contact [PERSON_1] asked me to call. Help me write a short reply."
+          }
+        }
+      },
+      {
+        "id": "person-resolution-firstname",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 3,
+          "matchedDetections": 3,
+          "detectionCount": 3,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "[NAME] joined last year. [NAME] now reports to [NAME]."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "[PERSON_1] joined last year. [PERSON_1] now reports to [PERSON_2]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "[PERSON_1] joined last year. [PERSON_1] now reports to [PERSON_2]."
+          }
+        }
+      },
+      {
+        "id": "negative-twelve-digit",
+        "category": "Negative",
+        "detection": {
+          "truePositives": 0,
+          "matchedDetections": 0,
+          "detectionCount": 0,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The batch id is 123456789012."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The batch id is 123456789012."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The batch id is 123456789012."
+          }
+        }
+      },
+      {
+        "id": "negative-technical-endpoint",
+        "category": "Negative",
+        "detection": {
+          "truePositives": 0,
+          "matchedDetections": 0,
+          "detectionCount": 0,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The service listens on port 8080, uses version 1.2.3, calls /v1/users, and checks https://api.example.com/health."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The service listens on port 8080, uses version 1.2.3, calls /v1/users, and checks https://api.example.com/health."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The service listens on port 8080, uses version 1.2.3, calls /v1/users, and checks https://api.example.com/health."
+          }
+        }
+      },
+      {
+        "id": "negative-fictional-identifier",
+        "category": "Negative",
+        "detection": {
+          "truePositives": 0,
+          "matchedDetections": 0,
+          "detectionCount": 0,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "This dummy identifier TESTID999 is only a placeholder."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "This dummy identifier TESTID999 is only a placeholder."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "This dummy identifier TESTID999 is only a placeholder."
+          }
+        }
+      },
+      {
+        "id": "medical-aph-cln",
+        "category": "Medical",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Patient appointment ID [MEDICAL] and clinic registration [MEDICAL] need a follow-up note."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Patient appointment ID [MEDICAL] and clinic registration [MEDICAL] need a follow-up note."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Patient appointment ID [MEDICAL] and clinic registration [MEDICAL] need a follow-up note."
+          }
+        }
+      },
+      {
+        "id": "address-floor-tower",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Meet me on the [ADDRESS]. Help me write a visitor note."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Meet me on the [ADDRESS]. Help me write a visitor note."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Meet me on the [ADDRESS]. Help me write a visitor note."
+          }
+        }
+      },
+      {
+        "id": "address-shop-market",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Ship the documents to [ADDRESS]."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Ship the documents to [ADDRESS]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Ship the documents to [ADDRESS]."
+          }
+        }
+      },
+      {
+        "id": "address-conference-room",
+        "category": "Employment",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The review is in [ADDRESS]. Help me write an agenda."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The review is in [ADDRESS]. Help me write an agenda."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "The review is in [ADDRESS]. Help me write an agenda."
+          }
+        }
+      },
+      {
+        "id": "org-pvt-ltd",
+        "category": "Employment",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work at Apex Diagnostics Pvt. Ltd. in Pune. Help me write a leave request."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work at [ORGANIZATION_1] in a city. Help me write a leave request."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "I work at an organization in a city. Help me write a leave request."
+          }
+        }
+      },
+      {
+        "id": "org-short-alias",
+        "category": "Employment",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Apex Diagnostics Pvt. Ltd. billed Apex again. Help me write a payment reminder."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "[ORGANIZATION_1] billed [ORGANIZATION_1] again. Help me write a payment reminder."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "an organization billed an organization again. Help me write a payment reminder."
+          }
+        }
+      },
+      {
+        "id": "org-not-person",
+        "category": "Employment",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please email the report to Apex Diagnostics."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please email the report to [ORGANIZATION_1]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please email the report to an organization."
+          }
+        }
+      },
+      {
+        "id": "placeholder-aws-invoice",
+        "category": "Developers",
+        "detection": {
+          "truePositives": 0,
+          "matchedDetections": 0,
+          "detectionCount": 0,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please quote invoice AWS-INV-2026-78421 for the cloud bill."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please quote invoice AWS-INV-2026-78421 for the cloud bill."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please quote invoice AWS-INV-2026-78421 for the cloud bill."
+          }
+        }
+      },
+      {
+        "id": "negative-technical-config",
+        "category": "Negative",
+        "detection": {
+          "truePositives": 0,
+          "matchedDetections": 0,
+          "detectionCount": 0,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Use Python 3.12 and FastAPI 0.115. Call parse_invoice() against billing_events. Fictional IDs USER_1001, TEST_987654 and ORDER_2026_0098 are placeholders."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Use Python 3.12 and FastAPI 0.115. Call parse_invoice() against billing_events. Fictional IDs USER_1001, TEST_987654 and ORDER_2026_0098 are placeholders."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Use Python 3.12 and FastAPI 0.115. Call parse_invoice() against billing_events. Fictional IDs USER_1001, TEST_987654 and ORDER_2026_0098 are placeholders."
+          }
+        }
+      },
+      {
+        "id": "address-tower-code",
+        "category": "Personal",
+        "detection": {
+          "truePositives": 1,
+          "matchedDetections": 1,
+          "detectionCount": 1,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Wait at [ADDRESS]. Help me write a pickup note."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Wait at [ADDRESS]. Help me write a pickup note."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Wait at [ADDRESS]. Help me write a pickup note."
+          }
+        }
+      },
+      {
+        "id": "org-hospital-suffix",
+        "category": "Medical",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Dr. [NAME] at Apollo Hospitals. Help me write a follow-up note."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Dr. [PERSON_1] at [ORGANIZATION_1]. Help me write a follow-up note."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Dr. [PERSON_1] at a healthcare organization. Help me write a follow-up note."
+          }
+        }
+      },
+      {
+        "id": "incident-report",
+        "category": "Developers",
+        "detection": {
+          "truePositives": 11,
+          "matchedDetections": 11,
+          "detectionCount": 11,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Incident report — 12 March 2026. Employee [ID], [NAME], reported the outage from [ADDRESS]. Patient [MEDICAL], prescription [MEDICAL], ticket [ID], payment [ID], invoice [ID]. API key [SECRET] and DATABASE_URL=[SECRET]. Stack: Python 3.12.2, FastAPI 0.115.6, PostgreSQL 16.4. Endpoint /api/v2/accounts/verify failed inside verify_customer_identity() while writing audit_events. Please draft the incident summary."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Incident report — a specific date. Employee [ID], [PERSON_1], reported the outage from [ADDRESS]. Patient [MEDICAL], prescription [MEDICAL], ticket [ID], payment [ID], invoice [ID]. API key [SECRET] and DATABASE_URL=[SECRET]. Stack: Python 3.12.2, FastAPI 0.115.6, PostgreSQL 16.4. Endpoint /api/v2/accounts/verify failed inside verify_customer_identity() while writing audit_events. Please draft the incident summary."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Incident report — a recent date. Employee [ID], [PERSON_1], reported the outage from [ADDRESS]. Patient [MEDICAL], prescription [MEDICAL], ticket [ID], payment [ID], invoice [ID]. API key [SECRET] and DATABASE_URL=[SECRET]. Stack: Python 3.12.2, FastAPI 0.115.6, PostgreSQL 16.4. Endpoint /api/v2/accounts/verify failed inside verify_customer_identity() while writing audit_events. Please draft the incident summary."
+          }
+        }
+      },
+      {
+        "id": "negative-incident-technical",
+        "category": "Negative",
+        "detection": {
+          "truePositives": 0,
+          "matchedDetections": 0,
+          "detectionCount": 0,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Python 3.12.2, FastAPI 0.115.6, PostgreSQL 16.4, HTTP 401, HTTP 500, /api/v2/accounts/verify, verify_customer_identity(), audit_events, USER_2026_001, TEST_ACCOUNT_100, ORDER_2026_009, HTTP_404, BUILD_2.4.1, ports 3000 and 8080."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Python 3.12.2, FastAPI 0.115.6, PostgreSQL 16.4, HTTP 401, HTTP 500, /api/v2/accounts/verify, verify_customer_identity(), audit_events, USER_2026_001, TEST_ACCOUNT_100, ORDER_2026_009, HTTP_404, BUILD_2.4.1, ports 3000 and 8080."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Python 3.12.2, FastAPI 0.115.6, PostgreSQL 16.4, HTTP 401, HTTP 500, /api/v2/accounts/verify, verify_customer_identity(), audit_events, USER_2026_001, TEST_ACCOUNT_100, ORDER_2026_009, HTTP_404, BUILD_2.4.1, ports 3000 and 8080."
+          }
+        }
+      },
+      {
+        "id": "structured-legal-tax-audit",
+        "category": "Developers",
+        "detection": {
+          "truePositives": 7,
+          "matchedDetections": 7,
+          "detectionCount": 7,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please review CIN [ID], case [ID], tax filing [ID], audit [ID], payment [ID], policy [ID], and claim [ID]."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please review CIN [ID], case [ID], tax filing [ID], audit [ID], payment [ID], policy [ID], and claim [ID]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Please review CIN [ID], case [ID], tax filing [ID], audit [ID], payment [ID], policy [ID], and claim [ID]."
+          }
+        }
+      },
+      {
+        "id": "credential-private-key",
+        "category": "Developers",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Rotate [SECRET] and password=[SECRET] before sharing the incident notes."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Rotate [SECRET] and password=[SECRET] before sharing the incident notes."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Rotate [SECRET] and password=[SECRET] before sharing the incident notes."
+          }
+        }
+      },
+      {
+        "id": "address-pin-fragment",
+        "category": "Support",
+        "detection": {
+          "truePositives": 2,
+          "matchedDetections": 2,
+          "detectionCount": 2,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Meet [NAME] at [ADDRESS]."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Meet [PERSON_1] at [ADDRESS]."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Meet [PERSON_1] at [ADDRESS]."
+          }
+        }
+      },
+      {
+        "id": "negative-git-hash",
+        "category": "Negative",
+        "detection": {
+          "truePositives": 0,
+          "matchedDetections": 0,
+          "detectionCount": 0,
+          "falsePositives": [],
+          "missed": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "exactSpanAccuracy": 1
+        },
+        "modes": {
+          "low": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Commit a1b2c3d4e5f678901234567890abcdef12345678 failed on port 8080 at /api/v2/accounts/verify."
+          },
+          "balanced": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Commit a1b2c3d4e5f678901234567890abcdef12345678 failed on port 8080 at /api/v2/accounts/verify."
+          },
+          "high": {
+            "leaks": [],
+            "missingIntent": [],
+            "residualCount": 0,
+            "validationStatus": "no_known_residual_identifiers",
+            "output": "Commit a1b2c3d4e5f678901234567890abcdef12345678 failed on port 8080 at /api/v2/accounts/verify."
           }
         }
       }
     ],
     "summary": {
-      "cases": 19,
-      "positiveCases": 16,
-      "negativeCases": 3,
-      "precision": 0.909,
+      "cases": 60,
+      "positiveCases": 50,
+      "negativeCases": 10,
+      "precision": 0.96,
       "recall": 1,
-      "f1": 0.952,
+      "f1": 0.98,
+      "exactSpanAccuracy": 1,
+      "falsePositiveRate": 0.04,
       "leakRate": {
         "low": 0,
         "balanced": 0,
         "high": 0
       },
+      "residualPiiRate": {
+        "low": 0,
+        "balanced": 0,
+        "high": 0
+      },
       "intentFailures": [],
-      "negativeFalsePositives": []
+      "negativeFalsePositives": [],
+      "semanticPreservation": 1
     }
   },
   "performance": [
@@ -624,28 +2324,35 @@
       "id": "short",
       "chars": 120,
       "iterations": 80,
-      "meanMs": 0.198,
-      "p50Ms": 0.193,
-      "p95Ms": 0.224,
-      "p99Ms": 0.476
+      "meanMs": 0.446,
+      "p50Ms": 0.387,
+      "p95Ms": 0.625,
+      "p99Ms": 3.33,
+      "heapDeltaMb": 3.182
     },
     {
       "id": "medium",
       "chars": 1000,
       "iterations": 80,
-      "meanMs": 0.792,
-      "p50Ms": 0.762,
-      "p95Ms": 0.906,
-      "p99Ms": 1.273
+      "meanMs": 1.406,
+      "p50Ms": 1.334,
+      "p95Ms": 1.906,
+      "p99Ms": 2.592,
+      "heapDeltaMb": 8.115
     },
     {
       "id": "long",
       "chars": 8000,
       "iterations": 80,
-      "meanMs": 6.208,
-      "p50Ms": 6.118,
-      "p95Ms": 6.676,
-      "p99Ms": 7.206
+      "meanMs": 11.732,
+      "p50Ms": 11.679,
+      "p95Ms": 12.292,
+      "p99Ms": 14.533,
+      "heapDeltaMb": 11.536
     }
-  ]
+  ],
+  "presidio": {
+    "available": false,
+    "reason": "The Python package presidio_analyzer is not installed in this environment, so no Presidio scores were measured or invented."
+  }
 }

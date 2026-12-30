@@ -10,9 +10,46 @@ import {
 import { nearbyText, pushDetection } from "@/lib/anonymize/detectors/helpers";
 import type { RawDetection } from "@/lib/anonymize/types";
 
+const LOCATION_NAME_TAILS = new Set([
+  "park",
+  "road",
+  "street",
+  "nagar",
+  "residency",
+  "tower",
+  "office",
+  "building",
+  "floor",
+  "room",
+  "suite",
+  "market",
+  "hub",
+  "lane",
+  "marg",
+  "colony",
+]);
+
+const ORG_NAME_TAILS = new Set([
+  "diagnostics",
+  "clinic",
+  "labs",
+  "lab",
+  "healthcare",
+  "hospital",
+  "limited",
+  "ltd",
+  "pvt",
+  "private",
+  "llp",
+  "inc",
+  "technologies",
+  "solutions",
+  "systems",
+]);
+
 function nameConfidence(first: string, last: string | undefined, text: string, start: number, end: number): number {
   const context = nearbyText(text, start, end, 24);
-  const contextual = /\b(my name is|i am|i'm|call me|manager|girlfriend|boyfriend|named|mr|mrs|ms|dr)\b/.test(
+  const contextual = /\b(my name is|i am|i'm|call me|manager|supervisor|reporting|girlfriend|boyfriend|named|father|mother|sister|brother|mr|mrs|ms|dr)\b/.test(
     context,
   );
   if (COMMON_WORD_NAMES.has(first) && !contextual) return 0.48;
@@ -26,8 +63,12 @@ export function recognizeNames(text: string): RawDetection[] {
 
   const patterns = [
     /\b(?:my name is|i am|i'm|this is|call me)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/g,
-    /\b(?:mr|mrs|ms|miss|dr|prof)\.?\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/gi,
+    /\b(?:[Mm]r|[Mm]rs|[Mm]s|[Mm]iss|[Dd]r|[Pp]rof)\.?\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/g,
     /\b(?:named|called)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/g,
+    /\b(?:[Rr]eports to|[Rr]eporting to)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/g,
+    /\b(?:(?:[Mm]y|[Oo]ur)\s+)?(?:[Rr]eporting\s+)?(?:[Mm]anager|[Ss]upervisor|[Bb]oss|[Ll]ead)\s+(?:is\s+)?([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/g,
+    /\b(?:[Ee]scalate(?:\s+this)?\s+to(?:\s+[Mm]y)?(?:\s+[Ss]upervisor|\s+[Mm]anager)?)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/g,
+    /\b(?:[Mm]y|[Oo]ur)\s+(?:[Ff]ather|[Mm]other|[Ss]ister|[Bb]rother|[Ww]ife|[Hh]usband|[Ss]on|[Dd]aughter|[Mm]om|[Dd]ad)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/g,
   ];
 
   for (const pattern of patterns) {
@@ -60,6 +101,9 @@ export function recognizeNames(text: string): RawDetection[] {
     const paired = Boolean(next && text.slice(first.end, next.start).trim() === "");
     if (paired && next) {
       const lastLower = next.text.toLowerCase();
+      if (ORG_NAME_TAILS.has(lastLower) || LOCATION_NAME_TAILS.has(lastLower)) {
+        continue;
+      }
       if (FIRST_NAME_SET.has(firstLower) || LAST_NAME_SET.has(lastLower)) {
         const value = `${first.text} ${next.text}`;
         pushDetection(

@@ -16,8 +16,17 @@ These benchmarks measure the local anonymization engine. They do not call an ext
 4. **Negative prompts**  
    Generic technical or everyday prompts should not produce detections.
 
-5. **Latency**  
-   The engine is timed on short, medium, and long prompts after a warmup. Results include mean, p50, p95, and p99.
+5. **Exact-span accuracy**  
+   A detection counts as an exact hit only when its start and end offsets match the labeled span.
+
+6. **Residual PII rate**  
+   After anonymization, the runner records how often validation still reports residual direct identifiers.
+
+7. **Latency and memory**  
+   The engine is timed on short, medium, and long prompts after a warmup. Results include mean, p50, p95, p99, and heap change.
+
+8. **Presidio comparison**  
+   A paired comparison is run only when Microsoft Presidio is installed. If it is not installed, the report says so and does not invent scores.
 
 ## How to run
 
@@ -32,7 +41,7 @@ The command writes:
 
 ## Dataset
 
-The labeled set lives in `benchmarks/dataset.ts`. It covers education, employment, relationships, financial details, developer incidents, founder updates, addresses, and negative prompts.
+The labeled set lives in `benchmarks/dataset.ts`. It covers education, employment, relationships, financial details, Indian identifiers, medical invoices, healthcare references, complete address spans, organization suffixes, partial addresses, reporting-name context, developer incidents, founder updates, and negative prompts.
 
 ## Limits
 

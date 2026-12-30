@@ -1,15 +1,18 @@
 import { needsReview, scoreDetections } from "@/lib/anonymize/confidence/score";
-import { detectEntities } from "@/lib/anonymize/detectors";
-import { clearRecognizerCache } from "@/lib/anonymize/detectors/index";
+import { clearRecognizerCache, detectEntities } from "@/lib/anonymize/detectors/index";
 import { normalizeInput } from "@/lib/anonymize/normalize";
+import { expandAddressSpans, expandOrganizationSpans } from "@/lib/anonymize/resolution/expand";
 import { resolveEntities } from "@/lib/anonymize/resolution/resolver";
 import { assessRisk } from "@/lib/anonymize/risk/contextual-risk";
 import { explainTransformations, summarize } from "@/lib/anonymize/summary";
 import { rewriteThirdPerson } from "@/lib/anonymize/third-person/index";
+import { redactValue } from "@/lib/anonymize/operators/redact";
 import { citiesInText, transformText } from "@/lib/anonymize/transformers/apply";
+import { applyReplacements } from "@/lib/anonymize/transformers/replace";
 import { validateOutput } from "@/lib/anonymize/validators/validate-output";
 import {
   CATEGORY_BY_TYPE,
+  DIRECT_IDENTIFIER_TYPES,
   type AnonymizeOptions,
   type AnonymizeResult,
   type DetectedEntity,
@@ -20,7 +23,7 @@ import {
 const resultCache = new Map<string, AnonymizeResult>();
 
 function cacheKey(text: string, options: AnonymizeOptions): string {
-  return `${options.privacyLevel}|${options.thirdPerson ? "1" : "0"}|${text}`;
+  return `${options.privacyLevel}|${options.thirdPerson ? "1" : "0"}|${JSON.stringify(options.overrides ?? {})}|${text}`;
 }
 
 function toEntities(detections: RawDetection[]): DetectedEntity[] {
@@ -35,13 +38,50 @@ function toEntities(detections: RawDetection[]): DetectedEntity[] {
     action: "preserved",
     confidence: detection.confidence,
     source: detection.source,
+    recognizer: detection.recognizer,
+    evidence: detection.evidence,
+    explanation: detection.explanation,
+    recommendedOperator: detection.recommendedOperator,
+    riskCategory: detection.riskCategory,
     needsReview: needsReview(detection),
   }));
 }
 
 function detectResolved(text: string): DetectedEntity[] {
   const scored = scoreDetections(text, detectEntities(text));
-  return toEntities(resolveEntities(scored));
+  return toEntities(expandAddressSpans(text, expandOrganizationSpans(text, resolveEntities(scored))));
+}
+
+const PLACEHOLDER_SPAN = /\[[A-Z0-9_]+\]/;
+
+function redactResidualIdentifiers(
+  text: string,
+  preservedTexts: Set<string> = new Set(),
+  privacyLevel: PrivacyLevel = "balanced",
+): string {
+  const remaining = detectResolved(text).filter(
+    (entity) =>
+      (DIRECT_IDENTIFIER_TYPES.has(entity.type) ||
+        (privacyLevel !== "low" &&
+          ["address", "neighborhood", "organization", "employer", "hospital"].includes(entity.type))) &&
+      entity.confidence >= 0.8 &&
+      !PLACEHOLDER_SPAN.test(entity.text) &&
+      !/\[[A-Z0-9_]+\]/.test(entity.text) &&
+      entity.type !== "date" &&
+      entity.type !== "amount" &&
+      !preservedTexts.has(entity.text),
+  );
+  if (remaining.length === 0) return text;
+
+  return applyReplacements(
+    text,
+    remaining.map((entity) => ({
+      ...entity,
+      replacement:
+        ["organization", "employer", "hospital"].includes(entity.type) ? "[ORGANIZATION]" : redactValue(entity.type),
+      action: "removed" as const,
+    })),
+  ).text;
 }
 
 function withLocationSummary(
@@ -73,10 +113,6 @@ function withLocationSummary(
       action: privacyLevel === "low" ? "preserved" : "generalized",
       confidence: 0.88,
       source: "dictionary.city",
-      reason:
-        privacyLevel === "low"
-          ? "Contextual detail kept under Low privacy."
-          : "Specific location generalized under the selected privacy policy.",
     });
   }
   return summaryEntities;
@@ -89,15 +125,25 @@ export function runPipeline(original: string, options: AnonymizeOptions): Anonym
 
   const normalized = normalizeInput(original);
   const detected = detectResolved(normalized.text);
-  const transformed = transformText(normalized.original, detected, options.privacyLevel);
+  const transformed = transformText(
+    normalized.original,
+    detected,
+    options.privacyLevel,
+    options.overrides ?? {},
+  );
 
-  let anonymized = transformed.text;
+  const preservedTexts = new Set(
+    transformed.entities.filter((entity) => entity.action === "preserved").map((entity) => entity.text),
+  );
+  let anonymized = redactResidualIdentifiers(transformed.text, preservedTexts, options.privacyLevel);
   let thirdPerson = false;
   if (options.thirdPerson) {
     const rewritten = rewriteThirdPerson(anonymized);
     anonymized = rewritten.text;
     thirdPerson = rewritten.applied;
   }
+
+  anonymized = redactResidualIdentifiers(anonymized, preservedTexts, options.privacyLevel);
 
   const summaryEntities = withLocationSummary(original, transformed.entities, options.privacyLevel);
   const remaining = detectResolved(anonymized);
@@ -130,4 +176,14 @@ export function detectOnlyEntities(original: string): DetectedEntity[] {
 export function clearPipelineCache() {
   resultCache.clear();
   clearRecognizerCache();
+}
+
+export async function anonymizePromptAsync(
+  original: string,
+  options: AnonymizeOptions,
+): Promise<AnonymizeResult> {
+  if (original.length > 2000) {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+  return runPipeline(original, options);
 }

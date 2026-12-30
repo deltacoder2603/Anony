@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { DetectionSummaryPanel } from "@/components/workspace/detection-summary";
+import { EntityControls } from "@/components/workspace/entity-controls";
 import { HighlightedText, HighlightLegend } from "@/components/workspace/highlighted-text";
 import { PrivacySelector } from "@/components/workspace/privacy-selector";
 import { Badge } from "@/components/ui/badge";
@@ -19,7 +20,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { anonymizePrompt, clearAnonymizeCache } from "@/lib/anonymize/engine";
 import { segmentAnonymized, segmentOriginal } from "@/lib/anonymize/highlight";
-import type { AnonymizeResult, PrivacyLevel } from "@/lib/anonymize/types";
+import type { AnonymizeResult, OperatorName, PrivacyLevel } from "@/lib/anonymize/types";
 import { copyText } from "@/lib/clipboard";
 import { EXAMPLE_PROMPTS } from "@/lib/examples";
 import { cn } from "@/lib/utils";
@@ -43,6 +44,7 @@ export function AnonyWorkspace({
   const [copied, setCopied] = useState<"original" | "anonymized" | null>(null);
   const [exampleIndex, setExampleIndex] = useState(0);
   const [showOriginalHighlights, setShowOriginalHighlights] = useState(false);
+  const [overrides, setOverrides] = useState<Record<string, OperatorName>>({});
 
   const originalSegments = useMemo(() => {
     if (!result) return [];
@@ -82,7 +84,13 @@ export function AnonyWorkspace({
 
     window.setTimeout(() => {
       try {
-        const next = anonymizePrompt(original, { privacyLevel, thirdPerson });
+        const next = anonymizePrompt(original, {
+          privacyLevel,
+          thirdPerson,
+          overrides: Object.fromEntries(
+            Object.entries(overrides).map(([id, operator]) => [id, { operator }]),
+          ),
+        });
         setResult(next);
         setOutput(next.anonymized);
         setShowOriginalHighlights(true);
@@ -100,7 +108,25 @@ export function AnonyWorkspace({
     setResult(null);
     setError(null);
     setShowOriginalHighlights(false);
+    setOverrides({});
     clearAnonymizeCache();
+  }
+
+  function updateOverride(entityId: string, operator: OperatorName | "default") {
+    const nextOverrides = { ...overrides };
+    if (operator === "default") delete nextOverrides[entityId];
+    else nextOverrides[entityId] = operator;
+    setOverrides(nextOverrides);
+    if (!original.trim()) return;
+    const next = anonymizePrompt(original, {
+      privacyLevel,
+      thirdPerson,
+      overrides: Object.fromEntries(
+        Object.entries(nextOverrides).map(([id, value]) => [id, { operator: value }]),
+      ),
+    });
+    setResult(next);
+    setOutput(next.anonymized);
   }
 
   function resetTransformation() {
@@ -116,6 +142,7 @@ export function AnonyWorkspace({
     setResult(null);
     setError(null);
     setShowOriginalHighlights(false);
+    setOverrides({});
     setExampleIndex((current) => current + 1);
   }
 
@@ -163,8 +190,8 @@ export function AnonyWorkspace({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="panel-shadow flex min-h-[420px] flex-col rounded-2xl border border-border bg-card">
-          <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+        <section className="panel-shadow flex h-[520px] flex-col overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3">
             <div>
               <h2 className="text-sm font-medium">Original prompt</h2>
               <p className="text-xs text-muted-foreground">Paste the text you plan to share.</p>
@@ -180,14 +207,14 @@ export function AnonyWorkspace({
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col p-4">
+          <div className="flex min-h-0 flex-1 flex-col p-4">
             {showOriginalHighlights && result ? (
               <button
                 type="button"
                 onClick={() => setShowOriginalHighlights(false)}
-                className="min-h-[280px] flex-1 rounded-xl border border-border bg-background px-3 py-3 text-left"
+                className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-border bg-background px-3 py-3 text-left"
               >
-                <HighlightedText segments={originalSegments} />
+                <HighlightedText segments={originalSegments} className="break-words" />
                 <p className="mt-3 text-xs text-muted-foreground">Click to edit the original prompt.</p>
               </button>
             ) : (
@@ -196,13 +223,14 @@ export function AnonyWorkspace({
                 onChange={(event) => {
                   setOriginal(event.target.value);
                   setShowOriginalHighlights(false);
+                  setOverrides({});
                 }}
                 placeholder="Paste your prompt here..."
-                className="min-h-[280px] flex-1 resize-none border-border bg-background px-3 py-3 text-[15px] leading-7 md:text-[15px]"
+                className="field-sizing-fixed h-full min-h-0 flex-1 resize-none overflow-y-auto border-border bg-background px-3 py-3 text-[15px] leading-7 md:text-[15px]"
                 aria-label="Original prompt"
               />
             )}
-            <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
+            <div className="mt-3 flex shrink-0 items-center justify-between text-xs text-muted-foreground">
               <span>{original.length.toLocaleString()} / {MAX_CHARS.toLocaleString()}</span>
               <Button variant="ghost" size="sm" onClick={() => handleCopy("original")} disabled={!original}>
                 {copied === "original" ? <Check /> : <Copy />}
@@ -212,8 +240,8 @@ export function AnonyWorkspace({
           </div>
         </section>
 
-        <section className="panel-shadow flex min-h-[420px] flex-col rounded-2xl border border-border bg-card">
-          <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+        <section className="panel-shadow flex h-[520px] flex-col overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3">
             <div>
               <h2 className="text-sm font-medium">Anonymized prompt</h2>
               <p className="text-xs text-muted-foreground">
@@ -232,9 +260,9 @@ export function AnonyWorkspace({
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col p-4">
+          <div className="flex min-h-0 flex-1 flex-col p-4">
             {!output && !processing ? (
-              <div className="flex min-h-[280px] flex-1 items-center justify-center rounded-xl border border-dashed border-border bg-background px-6 text-center">
+              <div className="flex min-h-0 flex-1 items-center justify-center rounded-xl border border-dashed border-border bg-background px-6 text-center">
                 <div>
                   <p className="text-sm font-medium">No anonymized prompt yet</p>
                   <p className="mt-1 text-sm text-muted-foreground">
@@ -246,15 +274,15 @@ export function AnonyWorkspace({
               <Textarea
                 value={output}
                 onChange={(event) => setOutput(event.target.value)}
-                className="min-h-[280px] flex-1 resize-none border-border bg-background px-3 py-3 text-[15px] leading-7 md:text-[15px]"
+                className="field-sizing-fixed h-full min-h-0 flex-1 resize-none overflow-y-auto border-border bg-background px-3 py-3 text-[15px] leading-7 md:text-[15px]"
                 aria-label="Anonymized prompt"
               />
             )}
 
             {outputSegments.length > 0 && (
-              <div className="mt-3 rounded-xl border border-border bg-background px-3 py-3">
+              <div className="mt-3 max-h-[120px] shrink-0 overflow-y-auto rounded-xl border border-border bg-background px-3 py-3">
                 <p className="mb-2 text-xs text-muted-foreground">Highlighted changes</p>
-                <HighlightedText segments={outputSegments} />
+                <HighlightedText segments={outputSegments} className="break-words" />
               </div>
             )}
           </div>
@@ -290,6 +318,10 @@ export function AnonyWorkspace({
         <div className="rounded-xl border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive">
           {error}
         </div>
+      )}
+
+      {result && !compact && (
+        <EntityControls entities={result.entities} overrides={overrides} onChange={updateOverride} />
       )}
 
       {result && !compact && <DetectionSummaryPanel result={result} />}

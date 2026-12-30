@@ -11,17 +11,17 @@ const OPTIONS: Array<{
   {
     id: "low",
     title: "Low Privacy",
-    description: "Remove direct identifiers. Preserve most contextual information.",
+    description: "Replace obvious direct identifiers. Preserve technical and professional context.",
   },
   {
     id: "balanced",
     title: "Balanced Privacy",
-    description: "Generalize identifying details. Preserve important context.",
+    description: "Pseudonymize people and organizations. Generalize sensitive locations.",
   },
   {
     id: "high",
     title: "High Privacy",
-    description: "Broadly generalize potentially identifying information. Remove unnecessary personal details.",
+    description: "Generalize employers, schools, locations, and other indirect identifiers.",
   },
 ];
 

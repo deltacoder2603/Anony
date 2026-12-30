@@ -28,8 +28,8 @@ describe("anonymize engine", () => {
     const original = "I'm Srikant and my email is srikant@example.com. I study at PSIT Kanpur.";
     const result = anonymizePrompt(original, { privacyLevel: "low" });
 
-    expect(result.anonymized).toContain("[Name]");
-    expect(result.anonymized).toContain("[Email]");
+    expect(result.anonymized).toContain("[NAME]");
+    expect(result.anonymized).toContain("[EMAIL]");
     expect(result.anonymized).toContain("PSIT");
     expect(result.anonymized).toContain("Kanpur");
   });
@@ -111,7 +111,8 @@ describe("anonymize engine", () => {
     const high = anonymizePrompt(original, { privacyLevel: "high" });
 
     expect(high.anonymized.toLowerCase()).toContain("university");
-    expect(balanced.anonymized.toLowerCase()).toContain("engineering");
+    expect(balanced.anonymized).toContain("[ORGANIZATION_1]");
+    expect(balanced.anonymized.toLowerCase()).not.toContain("a someone");
   });
 });
 

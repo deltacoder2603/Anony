@@ -13,6 +13,9 @@ export function applyReplacements(
     if (entity.start < cursor || entity.end > original.length || entity.start < 0) {
       continue;
     }
+    if (original.slice(entity.start, entity.end) !== entity.text) {
+      continue;
+    }
     output += original.slice(cursor, entity.start);
     const replacementStart = output.length;
     output += entity.replacement;

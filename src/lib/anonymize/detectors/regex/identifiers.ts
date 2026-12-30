@@ -1,4 +1,4 @@
-import { collectRegex, digitsOnly } from "@/lib/anonymize/detectors/helpers";
+import { collectRegex, digitsOnly, nearbyText } from "@/lib/anonymize/detectors/helpers";
 import type { RawDetection } from "@/lib/anonymize/types";
 
 export function recognizeIdentifiers(text: string): RawDetection[] {
@@ -11,13 +11,31 @@ export function recognizeIdentifiers(text: string): RawDetection[] {
     /\b\d{4}\s?\d{4}\s?\d{4}\b/g,
     "regex.aadhaar",
     0.93,
-    (value) => {
+    (value, start) => {
       const digits = digitsOnly(value);
-      return digits.length === 12 && !/^[01]/.test(digits);
+      if (digits.length !== 12 || /^[01]/.test(digits)) return false;
+      const grouped = /^\d{4}\s\d{4}\s\d{4}$/.test(value);
+      const context = nearbyText(text, start, start + value.length, 36);
+      if (/\b(bank|account|a\/c|acct|salary|ifsc)\b/.test(context) && !/\b(aadhaar|aadhar|uidai|uid)\b/.test(context)) {
+        return false;
+      }
+      return grouped || /\b(aadhaar|aadhar|uidai|uid)\b/.test(context);
     },
   );
 
-  collectRegex(matches, text, "pan", /\b[A-Z]{5}\d{4}[A-Z]\b/g, "regex.pan", 0.96);
+  collectRegex(
+    matches,
+    text,
+    "pan",
+    /\b[A-Z]{5}\d{4}[A-Z]\b/g,
+    "regex.pan",
+    0.96,
+    (_value, start) => {
+      const before = text.slice(Math.max(0, start - 2), start);
+      const after = text.slice(start + 10, start + 13);
+      return !(/^\d{2}$/.test(before) && /^[1-9A-Z]Z[0-9A-Z]$/.test(after));
+    },
+  );
   collectRegex(matches, text, "ssn", /\b\d{3}-\d{2}-\d{4}\b/g, "regex.ssn", 0.95);
   collectRegex(
     matches,
@@ -44,6 +62,16 @@ export function recognizeIdentifiers(text: string): RawDetection[] {
     0.84,
   );
   collectRegex(matches, text, "identifier", /\b[A-Z]{3,}\d{3,}\b/g, "regex.identifier", 0.8);
+
+  for (const match of matches) {
+    if (match.type !== "identifier") continue;
+    const captured = match.text.match(/[A-Z0-9-]{4,}$/)?.[0];
+    if (!captured || captured === match.text) continue;
+    const start = match.start + match.text.lastIndexOf(captured);
+    match.text = captured;
+    match.start = start;
+    match.end = start + captured.length;
+  }
 
   return matches;
 }

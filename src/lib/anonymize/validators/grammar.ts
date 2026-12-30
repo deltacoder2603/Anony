@@ -19,7 +19,7 @@ export function checkGrammar(output: string): ValidationIssue[] {
     });
   }
 
-  if (/\b(a a|an a|my a|I'm,)\b/i.test(output)) {
+  if (/\b(a a|an a|my a|I'm,|a someone)\b/i.test(output)) {
     issues.push({
       code: "grammar-damage",
       severity: "warning",

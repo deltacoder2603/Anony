@@ -1,5 +1,4 @@
 import type {
-  DetectedEntity,
   EntityAction,
   PrivacyLevel,
   TransformationStrategy,
@@ -21,5 +20,3 @@ export interface PolicyDecision {
   reason: string;
   policy: PrivacyLevel;
 }
-
-export type PolicyFn = (entity: DetectedEntity, context: PolicyContext) => PolicyDecision;

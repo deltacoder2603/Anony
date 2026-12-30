@@ -104,8 +104,13 @@ export function isDirectType(type: EntityType): boolean {
     "ssn",
     "upi",
     "ifsc",
+    "gstin",
     "ip",
     "identifier",
     "dob",
+    "passport",
+    "voter_id",
+    "driving_licence",
+    "medical_record",
   ].includes(type);
 }

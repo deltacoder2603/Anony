@@ -126,6 +126,8 @@ export const NEIGHBORHOODS = [
   "connaught place", "hauz khas", "saket", "dwarka", "gurgaon sector",
   "salt lake", "park street", "banjara hills", "jubilee hills",
   "t nagar", "adyar", "anna nagar", "koregaon park", "kothrud",
+  "gomti nagar", "civil lines", "cyber city", "indirapuram", "whitefield",
+  "electronic city", "salt lake city", "banaswadi", "rajajinagar",
   "brooklyn", "manhattan", "queens", "soho", "shoreditch", "camden",
 ];
 

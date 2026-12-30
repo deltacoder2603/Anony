@@ -11,7 +11,16 @@ const WEIGHTS: Partial<Record<DetectedEntity["type"], number>> = {
   credit_card: 5,
   bank_account: 4,
   upi: 3,
+  gstin: 4,
   identifier: 3,
+  secret: 5,
+  passport: 5,
+  voter_id: 4,
+  driving_licence: 4,
+  medical_record: 4,
+  diagnosis: 2,
+  medication: 2,
+  hostel: 2,
   location: 2,
   neighborhood: 2,
   school: 2,
@@ -32,7 +41,21 @@ export function scoreEntityRisk(entities: DetectedEntity[]): { score: number; fa
   let score = 0;
 
   for (const entity of entities) {
-    if (entity.action === "removed" || entity.action === "generalized" || entity.action === "tokenized") {
+    if (
+      entity.action === "removed" ||
+      entity.action === "generalized" ||
+      entity.action === "tokenized" ||
+      entity.action === "replaced"
+    ) {
+      continue;
+    }
+    if (entity.action === "masked") {
+      score += 1;
+      factors.push({
+        id: `${entity.id}-masked`,
+        label: `${entity.type} was masked and may still be identifying`,
+        weight: 1,
+      });
       continue;
     }
     const weight = WEIGHTS[entity.type] ?? 0;
@@ -84,6 +107,27 @@ export function combinationFactors(entities: DetectedEntity[]): RiskFactor[] {
     factors.push({
       id: "combo-event",
       label: "A specific event with a date or place can be identifying",
+      weight: 2,
+    });
+  }
+  if (types.has("school") && types.has("date") && types.has("location")) {
+    factors.push({
+      id: "combo-school-year-city",
+      label: "University, year, and city together can narrow identity",
+      weight: 3,
+    });
+  }
+  if ((types.has("employer") || types.has("organization")) && types.has("job_title") && types.has("event")) {
+    factors.push({
+      id: "combo-role-org-event",
+      label: "Job title, organization, and a specific event can narrow identity",
+      weight: 2,
+    });
+  }
+  if (types.has("location") && types.has("event")) {
+    factors.push({
+      id: "combo-rare-achievement",
+      label: "A place combined with a rare event or achievement can be identifying",
       weight: 2,
     });
   }

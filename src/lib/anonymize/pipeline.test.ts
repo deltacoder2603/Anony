@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { scoreDetections } from "@/lib/anonymize/confidence/score";
-import { detectEntities } from "@/lib/anonymize/detectors";
+import { detectEntities } from "@/lib/anonymize/detectors/index";
 import { loadLocalNer } from "@/lib/anonymize/detectors/ner/local-ner";
 import { anonymizePrompt } from "@/lib/anonymize/engine";
 import { resolveEntities } from "@/lib/anonymize/resolution/resolver";
-import { applyLowPolicy } from "@/lib/anonymize/policies/low";
+import { applyPolicy } from "@/lib/anonymize/policies";
+import { EntityMap } from "@/lib/anonymize/operators/pseudonymize";
 import { rewriteThirdPerson } from "@/lib/anonymize/third-person/index";
 import { validateOutput } from "@/lib/anonymize/validators/validate-output";
 import type { DetectedEntity } from "@/lib/anonymize/types";
@@ -109,14 +110,19 @@ describe("confidence and policy", () => {
       confidence: 0.9,
       source: "dictionary.city",
     };
-    const decision = applyLowPolicy(entity, {
-      original: "Kanpur",
-      nearbyLocation: false,
-      speakerName: false,
-      dropName: false,
-      possessiveOrg: false,
-      distinctNames: 0,
-    });
+    const decision = applyPolicy(
+      entity,
+      "low",
+      {
+        original: "Kanpur",
+        nearbyLocation: false,
+        speakerName: false,
+        dropName: false,
+        possessiveOrg: false,
+        distinctNames: 0,
+      },
+      new EntityMap(),
+    );
     expect(decision.action).toBe("preserved");
   });
 });

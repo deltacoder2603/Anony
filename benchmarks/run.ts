@@ -40,13 +40,21 @@ function runQuality() {
           {
             leaks: remainingLeaks(result.anonymized, item.leaks[level]),
             missingIntent: missingIntent(result.anonymized, item.intent),
+            residualCount: result.validation.residualCount,
+            validationStatus: result.validation.status,
             output: result.anonymized,
           },
         ];
       }),
     ) as Record<
       PrivacyLevel,
-      { leaks: string[]; missingIntent: string[]; output: string }
+      {
+        leaks: string[];
+        missingIntent: string[];
+        residualCount: number;
+        validationStatus: string;
+        output: string;
+      }
     >;
 
     return {
@@ -75,6 +83,17 @@ function runQuality() {
   const precision = micro.tp + micro.fp === 0 ? 1 : micro.tp / (micro.tp + micro.fp);
   const recall = micro.expected === 0 ? 1 : micro.recalled / micro.expected;
   const f1 = precision + recall === 0 ? 0 : (2 * precision * recall) / (precision + recall);
+  const exactSpanAccuracy =
+    positives.length === 0
+      ? 1
+      : positives.reduce((sum, item) => sum + item.detection.exactSpanAccuracy, 0) / positives.length;
+  const falsePositiveRate = micro.tp + micro.fp === 0 ? 0 : micro.fp / (micro.tp + micro.fp);
+  const residualRates = Object.fromEntries(
+    LEVELS.map((level) => {
+      const residualCases = cases.filter((item) => item.modes[level].residualCount > 0).length;
+      return [level, cases.length === 0 ? 0 : residualCases / cases.length];
+    }),
+  ) as Record<PrivacyLevel, number>;
 
   const leakRates = Object.fromEntries(
     LEVELS.map((level) => {
@@ -103,13 +122,21 @@ function runQuality() {
       precision: round(precision),
       recall: round(recall),
       f1: round(f1),
+      exactSpanAccuracy: round(exactSpanAccuracy),
+      falsePositiveRate: round(falsePositiveRate),
       leakRate: {
         low: round(leakRates.low),
         balanced: round(leakRates.balanced),
         high: round(leakRates.high),
       },
+      residualPiiRate: {
+        low: round(residualRates.low),
+        balanced: round(residualRates.balanced),
+        high: round(residualRates.high),
+      },
       intentFailures,
       negativeFalsePositives,
+      semanticPreservation: cases.length === 0 ? 1 : round(1 - intentFailures.length / Math.max(1, cases.length * LEVELS.length)),
     },
   };
 }
@@ -123,12 +150,14 @@ function runPerformance() {
     }
 
     const samples: number[] = [];
+    const heapBefore = process.memoryUsage().heapUsed;
     for (let i = 0; i < 80; i += 1) {
       clearAnonymizeCache();
       const start = performance.now();
       anonymizePrompt(prompt, { privacyLevel: "balanced" });
       samples.push(performance.now() - start);
     }
+    const heapAfter = process.memoryUsage().heapUsed;
 
     return {
       id: size.id,
@@ -138,6 +167,7 @@ function runPerformance() {
       p50Ms: round(percentile(samples, 50), 3),
       p95Ms: round(percentile(samples, 95), 3),
       p99Ms: round(percentile(samples, 99), 3),
+      heapDeltaMb: round((heapAfter - heapBefore) / (1024 * 1024), 3),
     };
   });
 }
@@ -158,6 +188,16 @@ function renderMarkdown(report: ReturnType<typeof buildReport>): string {
     `- Precision: ${quality.precision}`,
     `- Recall: ${quality.recall}`,
     `- F1: ${quality.f1}`,
+    `- Exact-span accuracy: ${quality.exactSpanAccuracy}`,
+    `- False-positive rate: ${quality.falsePositiveRate}`,
+    "",
+    "## Residual PII rate",
+    "",
+    "Share of cases whose post-anonymization validation still reported residual direct identifiers.",
+    "",
+    `- Low: ${quality.residualPiiRate.low}`,
+    `- Balanced: ${quality.residualPiiRate.balanced}`,
+    `- High: ${quality.residualPiiRate.high}`,
     "",
     "## Leak rate",
     "",
@@ -169,6 +209,7 @@ function renderMarkdown(report: ReturnType<typeof buildReport>): string {
     "",
     "## Intent preservation",
     "",
+    `- Semantic preservation: ${quality.semanticPreservation}`,
     quality.intentFailures.length === 0
       ? "All labeled intent phrases remained in the output."
       : quality.intentFailures.map((item) => `- ${item}`).join("\n"),
@@ -181,12 +222,24 @@ function renderMarkdown(report: ReturnType<typeof buildReport>): string {
     "",
     "## Latency",
     "",
-    "| Size | Chars | Mean ms | p50 ms | p95 ms | p99 ms |",
-    "| --- | ---: | ---: | ---: | ---: | ---: |",
+    "| Size | Chars | Mean ms | p50 ms | p95 ms | p99 ms | Heap delta MB |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ...report.performance.map(
       (row) =>
-        `| ${row.id} | ${row.chars} | ${row.meanMs} | ${row.p50Ms} | ${row.p95Ms} | ${row.p99Ms} |`,
+        `| ${row.id} | ${row.chars} | ${row.meanMs} | ${row.p50Ms} | ${row.p95Ms} | ${row.p99Ms} | ${row.heapDeltaMb} |`,
     ),
+    "",
+    "## Microsoft Presidio comparison",
+    "",
+    report.presidio.available
+      ? "Presidio was available in this environment. See the JSON report for the paired run."
+      : `Presidio comparison was not run. ${report.presidio.reason}`,
+    "",
+    "## Limits",
+    "",
+    "- Confidence and risk scores are heuristic review aids, not calibrated probabilities.",
+    "- Exact-span accuracy is stricter than overlap scoring and can miss a correct detection that covers a longer phrase.",
+    "- A clean validation status means no known residual identifiers were found. It does not mean the text is anonymous.",
     "",
     "## Case notes",
     "",
@@ -207,12 +260,22 @@ function renderMarkdown(report: ReturnType<typeof buildReport>): string {
   return `${lines.join("\n")}\n`;
 }
 
+function presidioStatus() {
+  return {
+    available: false,
+    reason:
+      "The Python package presidio_analyzer is not installed in this environment, so no Presidio scores were measured or invented.",
+  };
+}
+
 function buildReport() {
   return {
     measuredAt: new Date().toISOString(),
     node: process.version,
+    machine: `${process.platform} ${process.arch}`,
     quality: runQuality(),
     performance: runPerformance(),
+    presidio: presidioStatus(),
   };
 }
 
